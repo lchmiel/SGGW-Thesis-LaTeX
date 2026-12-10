@@ -2,7 +2,14 @@
 % Klasa do pisania prac dyplomowych w SGGW - licencjackich, inzynierskich i magisterskich.
 %
 
-\newcommand{\SGGWthesisVersion}{1.091}
+\newcommand{\SGGWthesisVersion}{1.092}
+
+% Wersja 1.092 z 2026/12/10
+% Autor: Leszek Chmielewski
+% Zmiany:
+% 1. Obsługa cytowań w przypisach - wersja wstępna
+% 2. Obsługa dodatkowego spisu treści dla narzędzi generatywnej sztucznej inteligencji
+% 3. Umożliwia to dodawanie dlaszych spisów treści - dodano spis dla Dodatku
 
 % Wersja 1.091 z 2026/09/07
 % Autor: Leszek Chmielewski
@@ -224,7 +231,8 @@
 % Jesli efekt nie jest wlasciwy, to trzeba stosowac opcje pakietu "enumitem" w konkretnych listach.
 \setlist[itemize]{itemsep=2pt,parsep=0pt,partopsep=0pt,topsep=2pt}
 \setlist[description]{itemsep=2pt,parsep=0pt,partopsep=0pt,topsep=2pt}
-\setlist[enumerate]{itemsep=2pt,parsep=0pt,partopsep=0pt,topsep=2pt}
+\setlist[enumerate]{itemsep=2pt,parsep=0pt,partopsep=0pt,topsep=2pt,start=1}
+% start=1 is a workaround for a side effect of bibentry's \nobibliography*
 
 \RequirePackage{setspace} %zmiana odleglosci wierszy - \onehalfpsacing w tekscie pracy oraz \singlespacing w oswiadczeniach
 \singlespacing
@@ -513,6 +521,11 @@
 % aby pozycje literatury były sortowane, ale nie kompresowane, np. 1, 2, 3, 5 a nie nie 1-3, 5
 \RequirePackage[nocompress]{cite}
 
+% Zapezpieczenie
+\makeatletter
+\let\saved@bibitem\@bibitem
+\makeatother
+
 % dla dzielenia \url{} na wiele linii, więcej niż dwie
 \RequirePackage[hyphens]{url}
 \RequirePackage[hyperindex,breaklinks]{hyperref}
@@ -620,6 +633,25 @@ Najpierw trzeba poszukać w~nim słowa kluczowego \#KLCZ, tam jest wyjaśnienie 
 W~dalszych uwagach zazwyczaj podany jest tylko klucz, a~wyjaśnienia są w~Poradniku pod tym kluczem.
 Czasem w~kluczu jest pomijany znak~`\#'.}}
 
+% Obsługa wielu spisów treści 2026/12/10
+% Dodatkowy spis treści dla narzędzi generatywnej sztucznej inteligencji
+% Umożliwia to dodawanie dlaszych spisów treści - dodano osobny spis treści dodatku
+\RequirePackage{multibib} % dla GSI, który może być używany także w głównej pracy
+\newcites{gsi}{Narzędzia generatywnej sztucznej inteligencji}
+\newcites{dod}{Bibliografia dodatku}
+
+% Obsługa cytowań w przypisach, uproszczona 2026/12/10
+\RequirePackage{bibentry}
+\makeatletter
+\newcommand{\loadbibentries}[1]{%
+  \begingroup\renewcommand{\bibliography}[1]{\@input{#1.bbl}}\nobibliography*\endgroup
+}
+\newcommand{\printbibentry}[1]{{\frenchspacing\@nameuse{BR@r@#1\@extra@b@citeb}}}
+\makeatother
+\newcommand{\footcite}[1]{\footnote{\printbibentry{#1}~\cite{#1}.}}
+\newcommand{\footcitegsi}[1]{\footnote{\printbibentry{#1}~\citegsi{#1}.}}
+\newcommand{\footcitedod}[1]{\footnote{\printbibentry{#1}~\citedod{#1}.}}
+
 
 \AtBeginDocument{%
 % before end of preamble
@@ -638,3 +670,15 @@ Czasem w~kluczu jest pomijany znak~`\#'.}}
   \renewcommand{\keysinfoPL}{}
 \fi
 } % \AtBeginDocument
+
+\makeatletter
+\AfterEndPreamble{%
+% just after \begin{document}
+\begingroup
+  \let\@bibitem\saved@bibitem
+  \nobibliography*%
+  \loadbibentries{gsi}%
+  \loadbibentries{dod}%
+\endgroup
+} % \AfterEndPreamble
+\makeatother

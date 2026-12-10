@@ -1,6 +1,6 @@
 \appendix
 
-\newcommand{\SGGWappendixVersion}{1.020}
+\newcommand{\SGGWappendixVersion}{1.022}
 
 % definicje dodane ze względu na Dodatek (\appendix), zbędne w głównej pracy
 \newcommand{\kf}[1]{{\tt {\#{#1}}}}
@@ -8,6 +8,7 @@
 \newcommand{\negat}[1]{{\color{red}\sout{#1}}}
 \newcommand{\posit}[1]{{\color{blue}{#1}}}
 \setstretch{1.2}
+
 
 \chapter[Dodatek: Poradnik pisania prac dyplomowych]{Dodatek:\\[-.3\baselineskip] Poradnik pisania prac dyplomowych\\[-.45\baselineskip]{\footnotesize\rm \hyperref[sec:dod:zmiany]{Kompilacja z dnia \today}. Wersja dodatku {\SGGWappendixVersion}. Wersja klasy {\SGGWthesisVersion}.} \\[-.35\baselineskip]\normalsize Leszek Chmielewski, Izabella Antoniuk}
 \label{sec:dod:dodatek}
@@ -27,9 +28,9 @@ Potrzeba napisania tego Dodatku wynikła z~naszego zaangażowania jako promotorz
 
 Jeśli jednak jeszcze znajdziemy jakiś błąd w~Państwa pracy, to wpiszemy tylko notatkę zawierającą wyłącznie słowo-klucz (rozdział~\ref{sec:dod:klucze}), a~Państwo będą wiedzieć, gdzie znaleźć pełny opis problemu i~jego rozwiązania.
 
-Te same porady omawialiśmy prowadząc seminaria dyplomowe. Niektóre wykłady seminaryjne są dostępne na historycznej stronie~\citedod{www-LC-sem}\footnote{Spis treści jest wspólny dla głównej pracy i~tego dodatku. Nie rozdzielaliśmy ich, aby nie komplikować struktury głównej pracy. Natomiast, dodając paragraf o~\hyperref[sec:dod:bibliografia-SI]{wykazie narzędzi generatywnej sztucznej inteligencji}, rozdzieliliśmy przy okazji spisy literatury.}.
+Te same porady omawialiśmy prowadząc seminaria dyplomowe. Niektóre wykłady seminaryjne są dostępne na historycznej stronie~\citedod{www-LC-sem}.
 
-Istnieje bardzo dobry {\em Przewodnik pisania prac magisterskich i~dysertacji doktorskich dla studentów SGGW} autorstwa R.~Zabielskiego~\cite[Przewodnik pisania\dots,]{dyplomowanie-uczelnia} i~warto się z~nim zapoznać. Ujmuje on kwestię pisania dysertacji od strony metodologii i~stylu. Natomiast ten poradnik jest pomyślany jako zbiór dobrych praktyk, a~właściwie zaleceń, a~ich wybór jest wynikiem naszych doświadczeń, jako reakcja na rzeczywiste błędy pojawiające się w~wielu pracach. Prosimy czytelników o~akceptację struktury tego poradnika właśnie między innymi według opisów błędów.
+Istnieje bardzo dobry {\em Przewodnik pisania prac magisterskich i~dysertacji doktorskich dla studentów SGGW} autorstwa R.~Zabielskiego~\citedod[Przewodnik pisania\dots,]{dyplomowanie-uczelnia} i~warto się z~nim zapoznać. Ujmuje on kwestię pisania dysertacji od strony metodologii i~stylu. Natomiast ten poradnik jest pomyślany jako zbiór dobrych praktyk, a~właściwie zaleceń, a~ich wybór jest wynikiem naszych doświadczeń, jako reakcja na rzeczywiste błędy pojawiające się w~wielu pracach. Prosimy czytelników o~akceptację struktury tego poradnika właśnie między innymi według opisów błędów.
 
 Większość błędów pojawia się niezależnie od tego, jakiego narzędzia użyto do napisania pracy. Ten poradnik jest przeznaczony przede wszystkim dla Autorów, którzy wybrali system \LaTeX~\citedod{LaTeX}, który jest systemem typu WYSIWYM (Widzisz To, Co Masz Na Myśli, ang. {\em What You See Is What You Mean})~\citedod{WYSIWYM}, więc przedstawimy sposoby radzenia sobie z~błędami i~trudnościami właściwymi dla tego szacownego systemu. Autorów piszących w~systemach typu WYSIWYG (To Co Widzisz Jest Tym, Co Otrzymujesz, ang. {\em What You See Is What You Get})~\citedod{WYSIWYG} również zachęcamy do zapoznania się z~tym poradnikiem, choć sposoby unikania błędów, które będą musieli zastosować, będą oczywiście inne, niż w~systemie \LaTeX. Używamy instalacji MiK\TeX{}~\citedod{MikTeX}, która jest prawdopodobnie najbardziej popularną, wieloplatformową instalacją systemu \LaTeX. Tę instalację rekomendujemy Państwu.
 
@@ -47,7 +48,7 @@ Początki rozdziałów lub akapitów, w~których zaczyna się omawianie określo
 \item jest jednoznaczny, 
 \item\label{itm:dod:zalozenie-niezmiennosci} jest niezmienny (raz utworzony klucz nie jest zmieniany), 
 \item jego pierwsze wystąpienie wskazuje poszukiwaną treść (drugie i~ostatnie jest w~słowniku kluczy na końcu poradnika, co nie wprowadza niejednoznaczności). 
-\end{enumerate} Klucze ułatwiają znalezienie miejsca, gdzie jest w~tym poradniku omówiony temat wskazany danym kluczem w~naszym komentarzu do Państwa pracy dyplomowej.
+\end{enumerate} Klucze ułatwiają znalezienie miejsca, gdzie jest w~tym poradniku omówiony temat wskazany danym kluczem w~naszym komentarzu do Państwa pracy dyplomowej. Obecnie liczba zdefiniowanych kluczy wynosi~\ref{itm:ostatni-klucz}.
 
 
 \paragraph{Przykład}Promotor wstawia w notatce jedno słowo-klucz: \kf{RYSN} (ten klucz jest tylko przykładem, \hyperref[sec:dod:rysunek]{rysunek} jest oznaczony innym kluczem). Dyplomant rozumie, że nie spełnił wymagania opisanego we fragmencie tekstu oznaczonym tym kluczem i~powinien zrobić odpowiednie poprawki. Odnajduje słowo \kf{RYSN} w~tym poradniku (najlepiej stosując wyszukiwanie wrażliwe na wielkość liter) i~korzysta z~treści, która jest nim oznaczona.
@@ -59,7 +60,7 @@ Początki rozdziałów lub akapitów, w~których zaczyna się omawianie określo
 \subsubsection{Konwencje}
 
 \begin{description}
-\item[Przykłady] podajemy ``w~cudzysłowie typu angielskiego'', choć tekst piszemy po polsku (,,cudzysłów'' jest używany tylko do celów jemu właściwych).
+\item[Przykłady] podajemy ``w~cudzysłowie typu amerykańskiego'', choć tekst piszemy po polsku (,,cudzysłów'' jest używany tylko do celów jemu właściwych).
 \item[Ważne słowa] w~przykładzie, podkreślające zasadę, którą przykład ilustruje, piszemy jako \underline{podkreślone} (wyróżnienie {\em czcionką wyróżnioną} jest używane tylko do celów jemu właściwych).
 \item[Przykłady negatywne / pozytywne] oznaczamy, odpowiednio, czcionką \negat{jas\-no\-czer\-wo\-ną prze\-kreś\-lo\-ną} / \posit{jasnoniebieską}, jeśli przeciwstawienie takich przykładów jest korzystne.
 \item[Czcionka gruba] bywa użyta jako {\bf bardzo mocne wyróżnienie}, dla zwrócenia szczególnej uwagi.
@@ -78,7 +79,7 @@ Pomimo zalecenia o~\hyperref[sec:dod:hierarchia]{hierarchii rozdziałów} w~Pań
 \subsection{Praca dyplomowa}\ky{OPPD}
 \label{sec:dod:ogolne-praca-dyplomowa}
 
-Przed rozpoczęciem pracy trzeba się zapoznać z~aktualnym zarządzeniem Rektora~\citedod{wymagania-100} oraz wytycznymi w~sprawie prac dyplomowych dostępnych na stronie~\citedod{dyplomanci-uczelnia}. W~poradach w~dalszych rozdziałach te wytyczne są podane bardzo skrótowo.
+Przed rozpoczęciem pracy trzeba się zapoznać z~aktualnym zarządzeniem Rektora~\cite{wymagania-100} oraz wytycznymi w~sprawie prac dyplomowych dostępnych na stronie~\citedod{dyplomanci-uczelnia}. W~poradach w~dalszych rozdziałach te wytyczne są podane bardzo skrótowo.
 
 Należy zapoznać się zwłaszcza z~wytycznymi umieszczonymi na stronie dziekanatu~\citedod{dyplomanci-dziekanat}, gdyż 
 odnoszą się one bezpośrednio do formatu prac przyjmowanych na naszym Wydziale. 
@@ -86,7 +87,7 @@ odnoszą się one bezpośrednio do formatu prac przyjmowanych na naszym Wydziale
 
 \paragraph{Struktura dokumentu}\ky{STRT}
 \label{sec:dod:struktura}
-Aktualną strukturę dokumentu, oraz wytyczne odnośnie formatowania można znaleźć w~Zarządzeniu Rektora~\citedod{wymagania-100}, natomiast poniżej wymienimy kilka elementów, na które należy zwrócić uwagę podczas pisania pracy.
+Aktualną strukturę dokumentu, oraz wytyczne odnośnie formatowania można znaleźć w~Zarządzeniu Rektora~\cite{wymagania-100}, natomiast poniżej wymienimy kilka elementów, na które należy zwrócić uwagę podczas pisania pracy.
 
 Praca w~dziedzinie informatyki powinna zawierać następujące rozdziały (szerszy opis w wytycznych~\citedod{dyplomanci-dziekanat,dyplomanci-uczelnia}):\pagebreak[2]
 \begin{enumerate}
@@ -168,8 +169,7 @@ itd.. Powinny się tu też jednak znaleźć odwołania do publikacji monograficz
 
 \paragraph{Liczba stron}\ky{LSPI}
 \label{sec:dod:liczba-stron-inzynierskiej}
-Nie ma wyraźnych wymagań co do objętości pracy inżynierskiej; objętość powinna być wystarczająca dla opisania zagadnienia poruszanego w~pracy (przykładowa praca, do której dodatkiem jest ten poradnik, nie ma nawet 20~stron). Jednak praktyka pokazuje, że liczba stron tekstu i~elementów graficznych, nie licząc elementów dodatkowych, takich jak spisy, wymagane strony, itd., powinna wynosić około 30~stron w~formacie 
-zgodnym z wymaganiami uczelnianymi.
+Nie ma wyraźnych wymagań co do objętości pracy inżynierskiej; objętość powinna być wystarczająca dla opisania zagadnienia poruszanego w~pracy (przykładowa praca, do której dodatkiem jest ten poradnik, nie ma nawet 20~stron). Jednak praktyka pokazuje, że liczba stron tekstu i~elementów graficznych, nie licząc elementów dodatkowych, takich jak spisy, wymagane strony, itd., powinna wynosić około 30~stron w~formacie zgodnym z~wymaganiami uczelnianymi.
 
 
 \subsection{Praca magisterska}\ky{OPPM}
@@ -194,7 +194,7 @@ Nie ma wyraźnych wymagań co do liczby pozycji literatury ani objętości pracy
 
 \vspace{2\parsep}
 
-W~każdym razie, zachęcamy do zapoznania się z~wytycznymi opisanymi w~zarządzeniu Rektora~\citedod{wymagania-100} i~na stronach dziekanatu~\citedod{dyplomanci-dziekanat}.
+W~każdym razie, zachęcamy do zapoznania się z~wytycznymi opisanymi w~zarządzeniu Rektora~\cite{wymagania-100} i~na stronach dziekanatu~\citedod{dyplomanci-dziekanat}.
 
 
 \subsection{Praca będąca kontynuacją innej pracy}\ky{OPPK}
@@ -213,9 +213,9 @@ Jest to ważne ze względu na zwykłą logikę, jak również dlatego, że brak 
 \label{sec:dod:ogolne-praca-wieluautorow}
 
 % czasem notatka na marginesie oddziela się od początku swojego akapitu i trzeba ją umieścić w~tym akapicie
-W\ky{OPPW} każdym rozdziale (lub podrozdziale, jeśli jest taka potrzeba) trzeba zaznaczyć, kto jest autorem. Musi być jasno pokazane, że każdy autor ma zdefiniowany, istotny, osobny wkład w~zawartość pracy, co trzeba opisać we wstępie, najlepiej tworząc w~tym celu odpowiedni podrozdział. 
+Opcja\ky{OPPW} pisania pracy dyplomowej przez dwie osoby istnieje tylko dla prac w~postaci artykułu naukowego~\cite[Załącznik -- Wytyczne\dots, \S2]{wymagania-100}, lub przez dwie lub trzy osoby dla prac na studiach pierwszego stopnia~\cite[Załącznik -- Wytyczne\dots, \S3]{wymagania-100}.
 
-Oczywiście, poza tym trzeba spełnić standardowe wymagania~\citedod{wymagania-100}, w~tym na stronie autorów trzeba napisać, które rozdziały napisał który autor (opisano to w~głównej pracy, rozdział~\ref{sec:srodowisko-document}).
+W~przypadku pracy wielu autorów, w~każdym rozdziale (lub podrozdziale, jeśli jest taka potrzeba) trzeba zaznaczyć, kto jest autorem. Musi być jasno pokazane, że każdy autor ma zdefiniowany, istotny, osobny wkład w~zawartość pracy, co trzeba opisać we wstępie, najlepiej tworząc w~tym celu odpowiedni podrozdział. Na stronie autorów trzeba napisać, które rozdziały napisał który autor, zgodnie z~Wytycznymi w załączniku do~\cite{wymagania-100}. Opcje klasy dotyczące informacji o~współautorach opisano w~głównej pracy, rozdział~\ref{sec:srodowisko-document}.
 
 
 \subsection{Zasady wykorzystania narzędzi generatywnej sztucznej inteligencji}\ky{OPSI}
@@ -225,19 +225,19 @@ Zagadnienie jest dokładnie omówione w~Zarządzeniu Rektora nr 93~\citedod{zasa
 
 Wolno używać narzędzi Generatywnej Sztucznej Inteligencji (GSI) do poprawiania jakości tekstu -- stylu, ortografii, gramatyki, tak jak wolno używać narzędzi takich, jak np.\ Grammarly~\citedod{Grammarly} (dla jęz. angielskiego, wręcz zalecane dla autorów publikacji). Jeśli nasze modyfikacje, poprawki, nasze sformułowania, wyraźnie dominują w~tekście nad fragmentami lub poprawkami wprowadzonymi przez GSI, to jest on naszym własnym tekstem, skorygowanym tylko przez narzędzia z~wykorzystaniem jakiegoś szkieletu z~GSI. Nie wymaga to oznaczania informacją o~wykorzystanych narzędziach.
 
-Wolno zlecać narzędziom GSI drobne prace pomocnicze, jak formatowanie tabel czy rysowanie wykresów z danych, które im sami podamy, które sami obliczyliśmy. Zawsze należy to solidnie sprawdzić. Wymaga to oznaczenia, jak opisano w~Piśmie Okólnym~\citedod{zasady-generatywnej-SI-Okolnik}\footnote{Przykłady takich oznaczeń zostaną dodane wkrótce. Jeśli ich pilnie potrzebujesz, napisz (LC:~\href{mailto:leszek_chmielewski@sggw.edu.pl}{\tt leszek\_chmielewski@sggw.edu.pl}).}.
+Wolno zlecać narzędziom GSI drobne prace pomocnicze, jak formatowanie tabel czy rysowanie wykresów z danych, które im sami podamy, które sami obliczyliśmy. Zawsze należy to solidnie sprawdzić. Wymaga to oznaczenia, jak opisano w~Piśmie Okólnym~\citedod{zasady-generatywnej-SI-Okolnik}\footnote{??? Przykłady takich oznaczeń zostaną dodane wkrótce. Jeśli ich pilnie potrzebujesz, daj znać \hyperref[sec:dod:dodatek]{autorowi~LC}.}.
 
 Wolno zlecić narzędziom GSI stworzenie wstępnego szkicu podsumowania literatury, na podstawie pozycji, które sami znaleźliśmy. Jest rozsądne, aby taki szkic potem solidnie sprawdzić, bo literatura jest miejscem szczególnie intensywnych halucynacji GSI. Na podstawie tego szkicu sami piszemy podsumowanie. Wymaga to oznaczenia.
 
-Nie wolno przypisywać sobie wygenerowanych przez narzędzia GSI za nas całych fragmentów pracy, wstępów, opisów, podsumowań, nawet na podstawie naszych danych. Tym bardziej nie wolno przypisywać sobie wykonanych przez GSI obliczeń na naszych danych, ani napisanego za nas kodu programu na podstawie naszych wymagań. Jest to nieuczciwość, tak jak ściąganie; nie jest to samodzielna praca. Niezależnie od tego, często takie teksty są niskiej albo bardzo niskiej jakości i~nie nadają się do wykorzystania. Ale można sobie taką treść wygenerować, przejrzeć, i~skorzystać z~niej jako bardzo przybliżonego, wstępnego przykładu pisania takich tekstów. Ale uwaga, im tańsze narzędzie, tym bardziej pozbawiony sensu jest ten przykład.
+Nie wolno przypisywać sobie wygenerowanych za nas przez narzędzia GSI całych fragmentów pracy, wstępów, opisów, podsumowań, nawet na podstawie naszych danych. Tym bardziej nie wolno przypisywać sobie wykonanych przez GSI obliczeń na naszych danych, ani napisanego za nas kodu programu na podstawie naszych wymagań. Jest to nieuczciwość, tak jak ściąganie; nie jest to samodzielna praca. Niezależnie od tego, często takie teksty są niskiej albo bardzo niskiej jakości i~nie nadają się do wykorzystania. Ale można sobie taką treść wygenerować, przejrzeć, i~skorzystać z~niej jako bardzo przybliżonego, wstępnego przykładu pisania takich tekstów. Ale uwaga, im tańsze narzędzie, tym bardziej pozbawiony sensu jest ten przykład.
 
-Natomiast w~Piśmie Okólnym~\cite[\S~5]{zasady-generatywnej-SI-Okolnik} jest napisane: ,,W przypadku gdy narzędzia generatywnej sztucznej inteligencji wykorzystywane są np.\ do formułowania zagadnień badawczych, planu pracy, wsparcia procesu wnioskowania oraz analizowania itp., wówczas sposób wykorzystania tych narzędzi należy opisać we wstępie do pracy.'' Zatem, można użyć narzędzi GSI do wielu celów, ale należy to opisać. Z~Zarządzenia~\citedod[\S~3 pkt~3]{zasady-generatywnej-SI-Zarzadzenie} wynika, że takie wykorzystywanie narzędzi GSI wymaga uzgodnienia z~opiekunem pracy.
+Natomiast w~Piśmie Okólnym~\citedod[\S~5]{zasady-generatywnej-SI-Okolnik} jest napisane: ,,W przypadku gdy narzędzia generatywnej sztucznej inteligencji wykorzystywane są np.\ do formułowania zagadnień badawczych, planu pracy, wsparcia procesu wnioskowania oraz analizowania itp., wówczas sposób wykorzystania tych narzędzi należy opisać we wstępie do pracy.'' Zatem, można użyć narzędzi GSI do wielu celów, ale należy to opisać. Z~Zarządzenia~\citedod[\S~3, pkt~3]{zasady-generatywnej-SI-Zarzadzenie} wynika, że takie wykorzystywanie narzędzi GSI wymaga uzgodnienia z~opiekunem pracy.
 
 Jeśli przedmiotem naszych badań jest GSI, danymi są prompty, a~wynikami są wygenerowane treści, to jest jasne, że należy je w~ten sposób wyróżnić, opisać i~oznaczyć, żeby było zdroworozsądkowo jasne, co robimy. Zasady, na jakich prowadzimy takie badania, należy uzgodnić z~opiekunem i~wyczerpująco opisać w~pracy.
 
 {\bf Podsumowanie~~} Korzystamy z~narzędzi GSI jako pomocniczych, etycznie i~rozsądnie, w~granicach ich możliwości. Przyznajemy się do tego. Nie zlecamy całej pracy albo dużych fragmentów pracy nikomu, nawet GSI, bo to nieuczciwość i~ściąganie, zupełnie tak, jakby zlecić komuś napisanie za nas pracy dyplomowej.
 
-Zobacz również paragraf o~\hyperref[sec:dod:bibliografia-SI]{wykazie narzędzi generatywnej sztucznej inteligencji}.
+Zobacz również rozdział o~\hyperref[sec:dod:bibliografia-SI]{wykazie narzędzi generatywnej sztucznej inteligencji}.
 
 
 \section{Kilka podstawowych zasad}
@@ -525,7 +525,7 @@ Minus zostanie poprawnie złożony zawsze, gdy do \hyperref[sec:dod:wzorymat]{za
 % czasem notatka na marginesie oddziela się od początku swojego akapitu i trzeba ją umieścić w~tym akapicie
 Przepełnienie\ky{PRZP} linii ma miejsce, gdy ostatniego wyrazu w~linii tekstu nie daje się przenieść, a~złamanie linii przed tym wyrazem spowodowałoby powstanie nienaturalnie dużych odstępów między wyrazami. Przypadek przepełnienia łatwo stwierdzić przeszukując plik {\tt *.log} po kompilacji w~poszukiwaniu tekstu\/ \verb+Overfull \hfill ...+. Edytory \TeX{}owe zwykle ułatwiają przeszukiwanie ostrzeżeń. 
 
-Jeśli przepełnienie występuje z~powodu obecności w~tekście długiego słowa, dla którego \LaTeX{} nie ma wzorca przenoszenia, wystarczy dodać informację o~możliwości przeniesienia wyrazu dając w~nim {\em spacje opcjonalne}, czyli komendy \verb+\-+  między sylabami, np. \verb+zie\-lo\-no\-czer\-wo\-no\-żół\-to\-nie\-bie\-ski+. Jeśli taki wyraz występuje w~wielu miejscach, można dodać wyjątek przenoszenia komendą \verb+\hyphenation{<lis-ta wy-ra-zów>}+~\citedod{notsoshortPL}. 
+Jeśli przepełnienie występuje z~powodu obecności w~tekście długiego słowa, dla którego \LaTeX{} nie ma wzorca przenoszenia, wystarczy dodać informację o~możliwości przeniesienia wyrazu dając w~nim {\em spacje opcjonalne}, czyli komendy \verb+\-+  między sylabami, np. \verb+zie\-lo\-no\-czer\-wo\-no\-żół\-to\-nie\-bie\-ski+. Jeśli taki wyraz występuje w~wielu miejscach, można dodać wyjątek przenoszenia komendą \verb+\hyphenation{<lis-ta wy-ra-zów>}+~\cite{notsoshortPL}. 
 
 Dobry przykład: \verb+\hyphenation{zie-lo-no-czer-wo-no-żół-to-nie-bie-ski+ \verb+stu-pięć-dzie-się-cio-i-pół-ki-lo-gra-mo-wy}+, zawierający dwa wyrazy rzeczywiście nieznane systemowi przenoszenia wyrazów, które trudno umieścić tekście nie powodując przepełnienia.
 
@@ -1036,9 +1036,9 @@ Proponujemy używanie programu Bib\TeX{}, a~nie jego następcy Bib\LaTeX{}a. Wyb
 
 Wprowadzamy styl bibliograficzny {\tt SGGW-thesis.bst} dostosowany do typowych wymagań, który uwzględnia wszystkie potrzebne rodzaje publikacji, w~tym strony i~serwisy internetowe, skraca imiona do inicjałów, redukuje liczbę autorów cytowanych prac do kilku początkowych, sortuje pozycje według nazwisk autorów itd.
 
-Zobacz również paragraf o~\hyperref[sec:dod:cytowanie-przypisy]{cytowaniu w~przypisach na dole strony}.
+Zobacz również rozdział o~\hyperref[sec:dod:cytowanie-przypisy]{cytowaniu w~przypisach na dole strony}.
 
-Najczęstsze błędy w bibliografii polegają na pomijaniu ważnych danych bibliograficznych i niewłaściwym formatowaniu pozycji. Aby ich uniknąć, wystarczy wypełnić wszystkie te pola, które są podane dla danego rodzaju publikacji w~załączonym przykładowym pliku bibliografii {\tt SGGW-thesis.bib}. Ma on konstrukcję zbliżoną do prostej bazy danych, co każdy zauważy. Znajdziemy w~nim wiele przykładów różnych rodzajów pozycji bibliograficznych, jak {\tt book}~\citedod{book, latexcompanion}, {\tt article}~\citedod{paper}, {\tt booklet}~\citedod{uhdm-arXiv}, {\tt misc}~\citedod{wymagania-100, latexclass, WYSIWYM, github, RBAC, PyTorch}, {\tt techreport}~\citedod{10_Bassham}, {\tt phdthesis}~\citedod{02_Mitchell}, {\tt masterthesis}~\citedod{17_Adamczyk, 25_Alkhaled}. Można je kopiować i~przerabiać na własne, według potrzeby. Najpierw trzeba znaleźć odpowiedni rodzaj publikacji, a następnie skopiować go i~przerobić na własny. 
+Najczęstsze błędy w bibliografii polegają na pomijaniu ważnych danych bibliograficznych i niewłaściwym formatowaniu pozycji. Aby ich uniknąć, wystarczy wypełnić wszystkie te pola, które są podane dla danego rodzaju publikacji w~załączonym przykładowym pliku bibliografii {\tt SGGW-thesis.bib}. Ma on konstrukcję zbliżoną do prostej bazy danych, co każdy zauważy. Znajdziemy w~nim wiele przykładów różnych rodzajów pozycji bibliograficznych, jak {\tt book}~\citedod{book},~\cite{latexcompanion}, {\tt article}~\citedod{paper}, {\tt booklet}~\citedod{uhdm-arXiv}, {\tt misc}~\citedod{WYSIWYM, github, RBAC, PyTorch}, {\tt techreport}~\citedod{10_Bassham}, {\tt phdthesis}~\citedod{02_Mitchell}, {\tt masterthesis}~\citedod{17_Adamczyk, 25_Alkhaled}. Można je kopiować i~przerabiać na własne, według potrzeby. Najpierw trzeba znaleźć odpowiedni rodzaj publikacji, a następnie skopiować go i~przerobić na własny. 
 
 Spośród pozycji znajdujących się w~pliku {\tt *.bib} w~spisie literatury znajdą się tylko te, które rzeczywiście zacytujemy. Możemy zatem dowolnie rozszerzać ten plik i~używać go do wielu naszych publikacji.
 
@@ -1048,7 +1048,7 @@ Zwróćmy uwagę na to, że wielkie litery w~tytułach są prawie zawsze zmienia
 
 Autorzy w pliku bibliografii są rozdzielani słowem kluczowym {\tt and}.
 
-Jeśli nie chcemy, aby pole autora było rozdzielane na inicjał imienia i nazwisko, to bierzemy to pole w dodatkowy nawias klamrowy, jak np. w~pozycjach~\citedod{PyTorch} (autorem jest firma o~nazwie składającej się z~dwóch wyrazów) i~\citedod{wymagania-100} (autor nie ma podanego imienia i nazwiska, lecz jest określany inaczej) -- trzeba zajrzeć do pliku {\tt SGGW-thesis.bib}.
+Jeśli nie chcemy, aby pole autora było rozdzielane na inicjał imienia i nazwisko, to bierzemy to pole w dodatkowy nawias klamrowy, jak np. w~pozycjach~\citedod{PyTorch} (autorem jest firma o~nazwie składającej się z~dwóch wyrazów) i~\cite{wymagania-100} (autor nie ma podanego imienia i nazwiska, lecz jest określany inaczej) -- trzeba zajrzeć do pliku {\tt SGGW-thesis.bib}.
 
 Jeśli pole nie ma autora ani redaktora, Bib\TeX{} nie może prawidłowo sortować pozycji literatury, więc staje się ona pierwszą, co zwykle jest nieprawidłowe. Wtedy używamy pola {\tt key}, które nie jest wypisywane, ale służy do sortowania -- zobacz~\citedod{zasady-generatywnej-SI}.
 
@@ -1057,14 +1057,16 @@ Komentarze są umieszczane w~polach {\tt comment}. Pola, które nie są przeznac
 Pełna informacja znajduje się w~dokumentacji programu Bib\TeX~\citedod{BibTeX}.
 
 
-\paragraph{Wiele bibliografii w~jednej pracy}
+\subsubsection{Wiele bibliografii w~jednej pracy}
 \label{sec:dod:bibliografia-wiele}
 
-W~jedej\ky{BBWB} publikacji można tworzyć wile bibliografii, na przykład osobne bibliografie dla rozdziałów książki. Poruszamy ten temat, ponieważ \hyperref[sec:dod:bibliografia-SI]{wykorzystując w~pracy dyplomowej narzędzia sztucznej inteligencji trzeba utworzyć ich wykaz}, który ma formę bibliografii. Można utworzyć osobną \hyperref[sec:dod:bibliografia-url]{bibliografię dla stron internetowych (nie uważamy tego za niezbędne)}. Również, w~tym Dodatku zastosowaliśmy osobną bibliografię.
+W~jedej\ky{BBWB} publikacji można tworzyć wile bibliografii, na przykład osobne bibliografie dla rozdziałów książki. Poruszamy ten temat, ponieważ \hyperref[sec:dod:bibliografia-SI]{wykorzystując w~pracy dyplomowej narzędzia sztucznej inteligencji trzeba utworzyć ich wykaz}, który ma formę bibliografii. Można utworzyć osobną \hyperref[sec:dod:bibliografia-url]{bibliografię dla stron internetowych} (nie uważamy tego za niezbędne). Również, w~tym Dodatku zastosowaliśmy osobną bibliografię.
 
 Do wyboru są pakiety {\tt multibib}~\citedod{multibib} lub {\tt multibbl}~\citedod{multibbl}. Skorzystamy z~{\tt multibib}, bo jest nieco nowszy, a~nie wymaga ingerencji w~główne cytowania, podczas gdy umożliwia cytowania w~dodatkowych spisach literatury.
 
-Nazwy dla dodatkowych bibliografii ustalają komendy pakietu {\tt multibib}. W~naszym przypadku mają one postać:\\[6pt]
+Nazwy dla dodatkowych bibliografii ustalają komendy pakietu {\tt multibib}. Są one umieszczone wklasie, więc użytkownik nie musi ich znać, lecz je podajemy na wypadek, gdyby Państwo chcieli utworzyć sobie dalsze bibliografie. 
+
+W~naszym przypadku komendy mają postać:\\[6pt]
 \mbox{}\hspace{40pt}\verb+\newcites{gsi}{Narzędzia generatywnej sztucznej inteligencji}+\\  
 \mbox{}\hspace{40pt}\verb+\newcites{dod}{Bibliografia dodatku}+\\[6pt]
 i~muszą się znaleźć w~preambule dokumentu głównego {\tt main.tex}. Wydanie pierwszej z~tych komend powoduje m.in.\ deklarację następujących komend:\\[6pt]
@@ -1073,7 +1075,7 @@ i~muszą się znaleźć w~preambule dokumentu głównego {\tt main.tex}. Wydanie
 \mbox{}\hspace{40pt}\verb+\bibliographygsi+\\[6pt]
 Ich użycie jest takie samo, jak komend bez przyrostka {\tt gsi}, a~ich wyniki pojawią się w bibliografii {\em Narzędzia generatywnej sztucznej inteligencji}. Odpowiednio, ma to zastosowanie dla spisu {\em Bibliografia dodatku}.
 
-Komendy powodujące umieszczenie bibliografii:\\[6pt]
+Komendy powodujące wydrukowanie bibliografii:\\[6pt]
 \mbox{}\hspace{40pt}\verb+\bibliographystylegsi+\\
 \mbox{}\hspace{40pt}\verb+\bibliographygsi+\\[6pt]
 oraz\\[6pt]
@@ -1081,37 +1083,37 @@ oraz\\[6pt]
 \mbox{}\hspace{40pt}\verb+\bibliographydod+\\[6pt]
 umieszczamy w źródle we właściwych miejscach: pierwsze dwie bezpośrednio po komendach głównej bibliografii, a~drugą na końcu Dodatku (jeśli w Państwa pracach jest Dodatek mający osobną bibliografię).
 
-{\bf Uwaga~~} Użycie wielu bibliografii wprowadza konieczność przetworzenia każdego pliku {\tt *.aux} programem Bib\TeX. W~naszym przypadku są to trzy pliki i~trzy komendy:\\[6pt]
-\mbox{}\hspace{40pt}{\tt > bibtex main.aux}\\  
-\mbox{}\hspace{40pt}{\tt > bibtex gsi.aux}\\  
-\mbox{}\hspace{40pt}{\tt > bibtex dod.aux}\\[6pt]  
-Dobre edytory \LaTeX{}owe wykonują te kompilacje automatyczne.
+\begin{enumerate}[label={\bf Uwaga \arabic*}, ref={\arabic*}, wide=\parindent]
+  \item Użycie wielu bibliografii wprowadza konieczność przetworzenia każdego pliku {\tt *.aux} programem Bib\TeX. W~naszym przypadku są to trzy pliki i~trzy komendy:\\[6pt] 
+    \mbox{}\hspace{40pt}{\tt > bibtex main.aux}\\  
+    \mbox{}\hspace{40pt}{\tt > bibtex gsi.aux}\\  
+    \mbox{}\hspace{40pt}{\tt > bibtex dod.aux}\\[6pt]  
+    Dobre edytory \LaTeX{}owe wykonują te kompilacje automatyczne.
+  \item\label{itm:wielebib} Jeśli pozycja o~danej etykiecie w~pliku {\tt *.bib} jest cytowania w~więcej, niż jednej bibliografii (co może być bardzo uzasadnione, jak np. w~przypadku cytowania~\cite{wymagania-100}), to zostanie ona umieszczona tylko w~tej, dla której zacytowanie wystąpiło wcześniej w~tekście. Ponieważ ta etykieta będzie użyta w~kilku bibliografiach, zostanie wydane ostrzeżenie o~wielokrotnie użytej etykiecie. Możemy to zignorować. Możemy też publikacje cytowane już wcześniej w~głównej bibliografii zacytować przez {\tt \tbs{}cite\{$\cdot$\}}, a nie {\tt \tbs{}citedod\{$\cdot$\}} (jest to mało strukturalne, ale zrobiliśmy to).
+\end{enumerate}
 
-{\bf Uwaga~~} Jeśli pozycja o~danej etykiecie w~pliku {\tt *.bib} jest cytowania w~więcej, niż jednej bibliografii (co może być bardzo uzasadnione, jak np. w~przypadku cytowania~\citedod{wymagania-100}), to zostanie ona umieszczona tylko w~tej, dla której zacytowanie wystąpiło wcześniej w~tekście. Ponieważ ta etykieta będzie użyta w~kilku bibliografiach, zostanie wydane ostrzeżenie o~wielokrotnie użytej etykiecie. Możemy to zignorować. Możemy też publikacje cytowane już w~głównej bibliografii zacytować przez {\tt \tbs{}cite\{$\cdot$\}}, a nie {\tt \tbs{}citedod\{$\cdot$\}} (jest to mało strukturalne).
-
-
-\paragraph{Bibliografia dla adresów internetowych}
+\subsubsection{Bibliografia dla adresów internetowych}
 \label{sec:dod:bibliografia-url}
 
-W~ujęciu,\ky{BBUR} w~którym dla stron i serwisów internetowych przyjmuje się taką samą konwencję zapisu i~cytowania, jak dla wszystkich publikacji, nie ma potrzeby rozdzielać w~spisie literatury źródeł internetowych od konwencjonalnych (choć wolno to robić; sposób omówiono w~paragrafie o~\hyperref[sec:dod:bibliografia-wiele]{wielu bibliografiach w~jednej pracy}). Jest tak, ponieważ z~jednej strony większość publikacji jest dostępna w~sieci lub wyłącznie w~sieci, z~drugiej zaś poziom edytorski odpowiedzialnych źródeł elektronicznych rośnie i~najczęściej nie ustępuje poziomowi źródeł tradycyjnych.
+W~ujęciu,\ky{BBUR} w~którym dla stron i serwisów internetowych przyjmuje się taką samą konwencję zapisu i~cytowania, jak dla wszystkich publikacji, nie ma potrzeby rozdzielać w~spisie literatury źródeł internetowych od konwencjonalnych (choć wolno to robić; sposób omówiono w~rozdziale o~\hyperref[sec:dod:bibliografia-wiele]{wielu bibliografiach w~jednej pracy}). Jest tak, ponieważ z~jednej strony większość publikacji jest dostępna w~sieci lub wyłącznie w~sieci, z~drugiej zaś poziom edytorski odpowiedzialnych źródeł elektronicznych rośnie i~najczęściej nie ustępuje poziomowi źródeł tradycyjnych.
 
-Dla stron i~serwisów internetowych najbardziej odpowiedni jest typ rekordu {\tt misc}~\citedod{latexclass, WYSIWYM, github}, a~dla serwisów takich, jak arXiv, doskonale nadaje się {\tt booklet}~\citedod{uhdm-arXiv}.
+Dla stron i~serwisów internetowych najbardziej odpowiedni jest typ rekordu {\tt misc}~\cite{latexclass}, oraz~\citedod{WYSIWYM, github}, a~dla serwisów takich, jak arXiv, doskonale nadaje się typ {\tt booklet}~\citedod{uhdm-arXiv} (choć serwis, w~którym jest pozycja~\citedod{uhdm-arXiv}, przewiduje inny typ).
 
 Tytuł strony internetowej podajemy dokładnie taki, jaki jest na danej stronie. W~szczególności, nie wymyślamy własnych tytułów. Przykładem złej praktyki byłoby opisanie strony~\citedod{PyTorch} tytułem ``\negat{Dokumentacja biblioteki PyTorch}'', albo strony~\citedod{RBAC} tytułem ``\negat{Objaśnienie zasady RBAC}''.
 
-Strona internetowa, jak wszystkie inne pozycje bibliografii, ma autora lub autorów, jak~\citedod{github, uhdm-arXiv}, lub autorem jest zespół, jak w~\citedod{dyplomanci-dziekanat, MGV-main, latexclass}, lub firma~\citedod{webpage, interpunkcja-zasady, RBAC, PyTorch}. Klasycznymi przykładami stron internetowych z~firmą jako autorem są materiały o~oprogramowaniu, np.~\citedod{RBAC, PyTorch}.
+Strona internetowa, jak wszystkie inne pozycje bibliografii, ma autora lub autorów, jak~\citedod{github, uhdm-arXiv}, lub autorem jest zespół, jak w~\citedod{dyplomanci-dziekanat, MGV-main}, albo~\cite{latexclass, tds}, lub firma~\citedod{webpage, interpunkcja-zasady, RBAC, PyTorch}. Klasycznymi przykładami stron internetowych z~firmą jako autorem są materiały o~oprogramowaniu, np.~\citedod{RBAC, PyTorch}.
 
 Nieliczne przykłady stron, dla których trudno ustalić autora, to np.~\citedod{zasady-generatywnej-SI} (choć można za autora uważać JM Rektora lub użyć wybiegu zastosowanego w~pozycjach~\citedod{dyplomanci-uczelnia, regulamin-studiow} czy~\citedod{MGV-main, dyplomanci-dziekanat}). Przy braku pola {\tt author} w~Bib\TeX{}u pozycja nie jest prawidłowo sortowana i~staje się pierwszą, co zwykle jest nieprawidłowe. Wtedy w~rekordzie należy podać klucz {\tt key} dla sortowania. Można zobaczyć przykład użycia takiego klucza w~pliku {\tt SGGW-thesis.bib}, rekord {\tt @misc\{wymagania-100, ...\}}.
 
-Zobacz także paragraf o~\hyperref[sec:dod:cytowanie-url]{cytowaniu adresów internetowych}.
+Zobacz także rozdział o~\hyperref[sec:dod:cytowanie-url]{cytowaniu adresów internetowych}.
 
 
-\paragraph{Wykaz narzędzi generatywnej sztucznej inteligencji}
+\subsubsection{Wykaz narzędzi generatywnej sztucznej inteligencji}
 \label{sec:dod:bibliografia-SI}
 
 Osobnego\ky{BBSI} po\-trak\-to\-wa\-nia w~bibliografii wymaga wykaz wykorzystanych w~pracy narzędzi generatywnej sztucznej inteligencji, dla którego konieczna jest odrębna część bibliografii o~nazwie ,,Narzędzia generatywnej sztucznej inteligencji'', zgodnie z~Zasadami~\citedod{zasady-generatywnej-SI}, a~w~szczególności z~Pismem Okólnym~\citedod[\S~6]{zasady-generatywnej-SI-Okolnik}. 
 
-Osobną część bibliografii tworzymy w~sposób opisany w paragrafie o~\hyperref[sec:dod:bibliografia-wiele]{wielu bibliografiach w~jednej pracy}. Zgodnie z~tym opisem, cytowania przeznaczone do wykazu narzędzi GSI zamiast przez \verb+\cite{.}+ wykonujemy komendą \verb+\citegsi{.}+, na przykład~\citegsi{ChatGPT6Luna,ChatGPT61Sol}. Należy zwrócić uwagę, że według~\citedod[\S~6]{zasady-generatywnej-SI-Okolnik} w~wykazie narzędzi GSI nie jest wymagane podawanie dat ani adresów internetowych, ale jest to rozsądne i~nie jest zabronione.
+Osobną część bibliografii tworzymy w~sposób opisany w~rozdziale o~\hyperref[sec:dod:bibliografia-wiele]{wielu bibliografiach w~jednej pracy}. Zgodnie z~tym opisem, cytowania przeznaczone do wykazu narzędzi GSI zamiast przez \verb+\cite{.}+ wykonujemy komendą \verb+\citegsi{.}+, na przykład~\citegsi{ChatGPT6Luna,ChatGPT61Sol}. Należy zwrócić uwagę, że według~\citedod[\S~6]{zasady-generatywnej-SI-Okolnik} w~wykazie narzędzi GSI nie jest wymagane podawanie dat ani adresów internetowych, ale jest to rozsądne i~nie jest zabronione.
 
 Bibliografię ,,Narzędzia generatywnej sztucznej inteligencji'' umieszczamy bezpośrednio po bibliografii głównej pracy. Zatem, odpowiednie komendy znajdują się bezpośrednio po komendach oznaczających miejsce umieszczenia zwykłej bibliografii, blisko końca pliku głównego {\tt main.tex}. 
 
@@ -1123,30 +1125,30 @@ Zobacz również rozdział~\ref{sec:dod:ogolne-SI} o~\hyperref[sec:dod:ogolne-SI
 
 Pozycję\ky{CTWN} z~\hyperref[sec:dod:bibliografia]{bibliografii} cytujemy komendą \verb+\cite{<etykieta>}+, gdzie {\tt <etykieta>} jest etykietą wpisu w~pliku bibliografii {\tt *.bib}. 
 
-{\bf Uwaga:} W~paragrafie o~\hyperref[sec:dod:bibliografia-wiele]{wielu bibliografiach w~jednej pracy} opisaliśmy sposób, który został wykorzystany również do rozdzielenia bibliografii głównej pracy oraz tego Dodatku. Dlatego w~Dodatku (i~tylko w~nim) zamiast {\tt \tbs{}cite\{$\cdot$\}} używamy {\tt \tbs{}citedod\{$\cdot$\}}. W~dalszym opisie mówimy o~komendzie {\tt \tbs{}cite\{$\cdot$\}}, której Państwo będą używać w~swojej pracy dyplomowej.
+{\bf Uwaga:} W~rozdziale o~\hyperref[sec:dod:bibliografia-wiele]{wielu bibliografiach w~jednej pracy} opisaliśmy sposób, który został wykorzystany również do rozdzielenia bibliografii głównej pracy oraz tego Dodatku. Dlatego w~Dodatku (i~tylko w~nim) zamiast {\tt \tbs{}cite\{$\cdot$\}} używamy {\tt \tbs{}citedod\{$\cdot$\}}. W~dalszym opisie mówimy o~komendzie {\tt \tbs{}cite\{$\cdot$\}}, której Państwo będą używać w~swojej pracy dyplomowej.
 
 Przed \verb+\cite{}+ dajemy znak spacji nierozdzielającej (tylda, `\~{}'), aby odnośnik do bibliografii nie został przeniesiony do nowej linii, więc cytowanie wygląda np.\ tak: {\tt omówiono to w\~{}książce\~{}\textbackslash{}cite\{book\}.} {\bf Uwaga}: między słowem {\tt książce} a~następującą po nim tyldą nie ma spacji! Po skompilowaniu wygląda to tak: ``omówiono to w~książce~\citedod{book}.'' (Druga tylda, która znajduje się między słowem~{\tt w} a~słowem {\tt książce} służy kontroli \hyperref[sec:dod:sierotki]{\em sierotek}, rozdział~\ref{sec:dod:sierotki}.)
 
-Cytowanie należy do zdania, więc zawsze znajduje się wewnątrz zdania, a~nie po nim (``\hyperref[sec:dod:zdaniem]{wszystko jest zdaniem}'', rozdział~\ref{sec:dod:zdaniem}). Przykłady: ``W~literaturze można znaleźć wiele porad dotyczących dobrego składu tekstu w~systemie \LaTeX~\citedod{latexcompanion, notsoshort, notsoshortPL}.'' lub ``Metoda analizy obrazów powinna się charakteryzować odpornością na zakłócenia i~dane odstające~\citedod{chapter-in-book}.''
+Cytowanie należy do zdania, więc zawsze znajduje się wewnątrz zdania, a~nie po nim (``\hyperref[sec:dod:zdaniem]{wszystko jest zdaniem}'', rozdział~\ref{sec:dod:zdaniem}). Przykłady: ``W~literaturze można znaleźć wiele porad dotyczących dobrego składu tekstu w~systemie \LaTeX~\cite{latexcompanion, notsoshort, notsoshortPL}.'' lub ``Metoda analizy obrazów powinna się charakteryzować odpornością na zakłócenia i~dane odstające~\citedod{chapter-in-book}.''
 
 Można cytować wiele pozycji w~jednym cytowaniu, np.: {\tt Było to przedmiotem wielu badań\~{}\textbackslash{}cite\{<etykieta1>, <etykieta2>, <etykieta3>\}.} Taki tekst zostanie złożony następująco: ``Było to przedmiotem wielu badań~\citedod{paper, conf-simple, book}.'' Jest to zalecana postać wielokrotnego cytowania, a~nie osobne komendy {\tt \textbackslash{}cite\{$\cdot$\}}. Numery pozycji literatury zostały posortowane rosnąco, choć kolejność etykiet była inna. To i~inne ustawienia dotyczące cytowania zostały ustalone w~klasie {\tt SGGW-thesis.cls} i~stylu bibliografii {\tt SGGW-thesis.bst}.
 
 
-\paragraph{Cytowanie z~dodatkowymi informacjami}
+\subsubsection{Cytowanie z~dodatkowymi informacjami}
 \label{sec:dod:cytowanie-dodatkowe-informacje}
 
 Cytowanie\ky{CTDI} obejmujące dodatkowe informacje, jak rozdział, równanie, rysunek, konkretną stronę itp. w~publikacji wykonuje się w~ten sposób, że ta dodatkowa informacja jest podana w~miejscu cytowania, a~w pozycji literatury jest informacja o~całej pracy, bez informacji dodatkowych. 
 
 \noindent Przykłady:
 
-``Składanie wyrażeń matematycznych jest opisane w~książce~\citedod{notsoshortPL}, rozdział~3.'' lub ``\dots{}w~książce~\cite[rozdział~3]{notsoshortPL}.'' (wywołanie:\verb+~\cite[rozdział~3]{notsoshortPL}+).
+``Składanie wyrażeń matematycznych jest opisane w~książce~\cite{notsoshortPL}, rozdział~3.'' lub ``\dots{}w~książce~\cite[rozdział~3]{notsoshortPL}.'' (wywołanie:\verb+~\cite[rozdział~3]{notsoshortPL}+).
 
-``Kwestię odstępów w~pliku źródłowym w~systemie \LaTeX{} omówiono na stronach 4--5 w~podręczniku~\citedod{notsoshortPL}.'' lub ``\dots{}omówiono w~podręczniku~\cite[str.~4--5]{notsoshortPL}.''
+``Kwestię odstępów w~pliku źródłowym w~systemie \LaTeX{} omówiono na stronach 4--5 w~podręczniku~\cite{notsoshortPL}.'' lub ``\dots{}omówiono w~podręczniku~\cite[str.~4--5]{notsoshortPL}.''
 
 Inaczej jest, gdy rozdział jest osobną całością i~ma własne, osobne cytowanie, jak np.~\citedod{chapter-in-book}, albo części książki stanowią osobne pozycje, jak publikacja konferencyjna~\citedod{conf-complex} w~materiałach konferencyjnych będących książką~\citedod{conf-higher-level}.
 
 
-\paragraph{Cytowanie z nazwiskami autorów w~przeglądzie literatury}\ky{CTNP}
+\subsubsection{Cytowanie z nazwiskami autorów w~przeglądzie literatury}\ky{CTNP}
 \label{sec:dod:cytowanie-nazwiska-przeglad}
 
 W~przeglądach literatury zwykle podaje się nie tylko odnośniki do literatury, ale także nazwiska autora lub autorów. W poniższych przykładach pokazano, że nie podajemy imion, ograniczamy się do kilku (zwykle dwóch) autorów lub pierwszego autora i~skrótu ``i~in.'' lub ``et al.'' (łac.~{\em et alii}, czyli ``i~inni'') -- uwaga, et al. piszemy czcionką prostą (to zwyczaj). Nie podajemy tytułów publikacji ani innych danych bibliograficznych, to wszystko jest w bibliografii. Nie podajemy tytułów naukowych autorów (jeśli chcemy napisać więcej o~którymś autorze, robimy to osobno).
@@ -1155,22 +1157,30 @@ W~przeglądach literatury zwykle podaje się nie tylko odnośniki do literatury,
 
 ``Illingworth i~Kittler~\citedod{paper} dokonali przeglądu literatury na temat transformaty Hougha.''
 
-``Mittelbach i~in.~\citedod{latexcompanion} opisali zasady używania systemu \LaTeX. Podręcznik na ten sam temat, dostępny w sieci, napisali Oetiker i~in.~\citedod{notsoshort}. Jest on dostępny w~polskim tłumaczeniu Przechlewskiego, Kubiaka~i~in.~\citedod{notsoshortPL}.''
+``Mittelbach i~in.~\cite{latexcompanion} opisali zasady używania systemu \LaTeX. Podręcznik na ten sam temat, dostępny w sieci, napisali Oetiker i~in.~\cite{notsoshort}. Jest on dostępny w~polskim tłumaczeniu Przechlewskiego, Kubiaka~i~in.~\cite{notsoshortPL}.''
 
 
-\paragraph{Cytowanie w~przypisach}
+\subsubsection{Cytowanie w~przypisach}
 \label{sec:dod:cytowanie-przypisy}
-Cytowanie\ky{CTPT} z~pozycjami bibliograficznymi w~przypisach na dole strony jest charakterystyczne dla publikacji w~dziedzinach humanistycznych. W~pracach w~dziedzinie informatyki zdecydowanie nie stosujemy tego stylu. Jest on dopuszczalny (lecz nie wymagany) w~pracach dyplomowych na specjalności {\em Informatyka i~ekonometria}. Można użyć pakietu {\tt footbib}~\citedod{footbib}. Jednocześnie należy użyć typowych cytowań dla uzyskania spisu literatury na końcu pracy, który jest także konieczny. Nie koliduje to z~funkcjami pakietu {\tt footbib}. Zatem pojedyncze proste cytowanie wyglądałoby tak: \verb+\nocite{<etykieta>}\footcite{<etykieta>}+. Wymagane jest zwrócenie uwagi na zgodną numerację przypisów i~zwykłych cytowań, oraz na zbędne spacje. Tutaj nie rozwijamy tego tematu.
+Cytowanie\ky{CTPT} z~pozycjami bibliograficznymi w~przypisach na dole strony jest charakterystyczne dla publikacji w~dziedzinach humanistycznych. W~pracach w~dziedzinach technicznych zdecydowanie nie stosujemy tego stylu. Jest on dopuszczalny (lecz nie obowiązkowy) w~pracach dyplomowych na specjalności {\em Informatyka i~ekonometria}, dlatego przygotowujemy mechanizm i~komendy, które podają cytowania w~przypisach, a~jednocześnie wpisują pozycje bibliografii do spisu literatury na końcu pracy (oraz linki do nich). Przy cytowaniu w~przypisach taki spis również jest konieczny.
+
+Mechanizm cytowania w~przypisach jest obecnie w~fazie tworzenia i~działa w~sposób uproszczony, bez mechanizmu redukowania powtarzających się cytowań z~użyciem słów {\em Tamże} i~{\em dz.\,cyt.} Korzystamy z~pakietu {\tt bibentry}~\cite{bibentry}, a~dla wygody użytkownika jego konfiguracja jest ukryta w~klasie {\tt SGGW-thesis}.
+
+Cytowanie w~przypisie wygląda tak: \verb+\footcite{<etykieta>}+ dla cytowania z~głównego spisu literatury, na przykład ``podręcznik\footcite{latexcompanion}''. Dla cytowania ze spisu narzędzi generatywnej sztucznej inteligencji piszemy \verb+\footcitegsi{<etykieta>}+, na przykład ``narzędzie GPT-6.1~Sol\footcitegsi{ChatGPT61Sol}''.
+\begin{enumerate}[label={\bf Uwaga \arabic*}, ref={\arabic*}, wide=\parindent]
+  \item Między wyrazem a~komendą \verb+\footcite{<etykieta>}+ nie stosujemy spacji nierozdzielającej.
+  \item \verb+\footcite{}+ nie umożliwia cytowania więcej, niż jednej pozycji w~jednym cytowaniu: komenda \verb+\footcite{<etykieta1>, <etykieta2>}+ nie działa. %\footcite{latexcompanion}
+\end{enumerate}
 
 
-\paragraph{Cytowanie adresów internetowych}
+\subsubsection{Cytowanie adresów internetowych}
 \label{sec:dod:cytowanie-url}
 % czasem notatka na marginesie oddziela się od początku swojego akapitu i trzeba ją umieścić w~tym akapicie
 Podawanie\ky{CTUR} adresów internetowych w~przypisach na dole strony jest charakterystyczne dla publikacji nie zawierających spisu literatury. W~pracach informatycznych z~zasady nie stosujemy tej metody.
 
-Ogólnie, podawanie adresów internetowych w~linii tekstu, jako samych URL, nie jest dobrym stylem. Strona internetowa to nie tylko adres, ale ma ona autora, tytuł, itd., i~trzeba to uszanować. Robimy wyjątek w~rozdziale~\ref{sec:dod:instrukcja-promotorzy}, w~informacji o~komendzie \verb+\keysinfoPL+, bo informacja wypisana przez nią znajdzie się w~pracy, w~której pozycji~\citedod{klasa-github, www-LC-klasaLaTeX} nie ma w~bazie literatury.
+Ogólnie, podawanie adresów internetowych w~linii tekstu, jako samych URL, nie jest dobrym stylem. Strona internetowa to nie tylko adres, ale ma ona autora, tytuł, itd., i~trzeba to uszanować. Robimy wyjątek w~rozdziale~\ref{sec:dod:instrukcja-promotorzy}, w~informacji o~komendzie \verb+\keysinfoPL+, bo informacja wypisana przez nią znajdzie się w~pracy, w~której pozycji~\cite{klasa-github, www-LC-klasaLaTeX} nie ma w~bazie literatury.
 
-Zobacz również paragraf o \hyperref[sec:dod:bibliografia-url]{pozycjach bibliografii dla adresów internetowych}.
+Zobacz również rozdział o~\hyperref[sec:dod:bibliografia-url]{pozycjach bibliografii dla adresów internetowych}.
 
 \vspace{2\parsep}
 
@@ -1188,16 +1198,16 @@ Więcej przykładów cytowania można znaleźć w~rozdziale~\ref{sec:dod:bibliog
 
 \paragraph{Uwaga} Rzadko się zdarza, ale bywa, że drukarnia znajduje w~pracy dyplomowej jakąś niezgodność ze wzorcem SGGW i~każe poprawić dokument do wydrukowania. Raczej się to nie zdarza z~pracami w~\LaTeX{}u, ale idąc do drukarni warto mieć przy sobie komputer i~pendrive. Jeśli byłyby potrzebne  poprawki, którym można by było zaradzić wprowadzając zmiany w~klasie, to prosimy powiadomić \hyperref[sec:dod:dodatek]{autora~LC}. 
 
-Poniżej podajemy opis procedury, jaki zwykle promotor przedstawia dyplomantom tytułem objaśnienia. Obecny opis obejmuje zmiany widoczne na nowych stronach dla dyplomantów WII~\citedod{wii-dyplom} według stanu na dzień~\today{} (zmiana w punkcie~\ref{itm:dod:plikPDF}). Ta sama procedura była dotąd opisana na stronach Dziekanatu w~rozdziale {\em Dyplomanci}~\citedod{dyplomanci-dziekanat}, w~dokumencie znajdującym się pod linkiem {\em Dokumenty przed obroną pracy dyplomowej}, rozdział {\em Procedura obiegu dokumentów dotycząca przygotowania do obrony pracy dyplomowej}.
+Poniżej podajemy opis procedury, jaki zwykle promotor przedstawia dyplomantom tytułem objaśnienia. Obecny opis obejmuje zmiany widoczne na nowych stronach dla dyplomantów WII~\citedod{wii-dyplom} według stanu na dzień~\today{} (zmiana w punktach~\ref{itm:dod:dyplomFormat} i~\ref{itm:dod:plikPDF}). Ta sama procedura była dotąd opisana na stronach Dziekanatu w~rozdziale {\em Dyplomanci}~\citedod{dyplomanci-dziekanat}, w~dokumencie znajdującym się pod linkiem {\em Dokumenty przed obroną pracy dyplomowej}, rozdział {\em Procedura obiegu dokumentów dotycząca przygotowania do obrony pracy dyplomowej}.
 
 
 \paragraph{Procedura}\label{sec:dod:procedura}
 \begin{enumerate}
-  \item Dyplomant dostarcza promotorowi dokładnie ten sam dokument, który był, lub będzie, wydrukowany i~nagrany na CD -- do ostatecznego badania anty-plagiatowego. Jego nazwa musi być zgodna z~wymaganiami podanymi przez Dziekanat: \citedod{dyplomanci-dziekanat}~$\rightarrow$~{\em Dokumenty przed obroną pracy dyplomowej}.
+  \item Dyplomant dostarcza promotorowi dokładnie ten sam dokument, który był, lub będzie, wydrukowany i~nagrany na CD -- do ostatecznego badania anty-plagiatowego. Jego nazwa musi być zgodna z~wymaganiami podanymi przez Dziekanat: \citedod{dyplomanci-dziekanat}~$\rightarrow$~{\em Dokumenty przed obroną pracy dyplomowej} (jak dotąd, według stanu na dzień 2026.11.12, na stronie~\citedod{wii-dyplom}~$\rightarrow$~{\em Dokumenty przed obroną pracy dyplomowej}, która zastąpi stronę~\citedod{dyplomanci-dziekanat}, nie ma informacji o~nazwie pliku dyplomu).\label{itm:dod:dyplomFormat}
   \item Na CD dyplomant nagrywa pracę -- plik {\tt PDF} o~wielkości do 20\usp{}MB.\label{itm:dod:plikPDF}
   \item Można nagrać na CD także źródła \TeX{}owe, w~katalogu o~sensownie do tego wybranej nazwie. Nie jest to wymagane.
   \item Dyplomant nagrywa na CD całe oprogramowanie, które powstało w~ramach pracy, w~katalogu o~sensownie do tego wybranej nazwie.
-  \item Dyplomant dostarcza promotorowi do podpisu wydrukowane prace uprzednio podpisane przez siebie, wypełniony wniosek o~dopuszczenie do egzaminu dyplomowego i~nie wypełniony formularz wyboru recenzenta (te dwa dokumenty są do ściągnięcia ze strony~\cite{wii-dyplom}). Promotor dostarcza wydrukowany i~podpisany raport z~badania anty-plagiatowego. Promotor podpisuje wniosek o~dopuszczenie do egzaminu oraz wypełnia i~podpisuje formularz wyboru recenzenta.
+  \item Dyplomant dostarcza promotorowi do podpisu wydrukowane prace uprzednio podpisane przez siebie, wypełniony wniosek o~dopuszczenie do egzaminu dyplomowego i~nie wypełniony formularz wyboru recenzenta (te dwa dokumenty są do ściągnięcia ze strony~\citedod{wii-dyplom}). Promotor dostarcza wydrukowany i~podpisany raport z~badania anty-plagiatowego. Promotor podpisuje wniosek o~dopuszczenie do egzaminu oraz wypełnia i~podpisuje formularz wyboru recenzenta.
   \item Dyplomant dodaje wydrukowane przez siebie pozostałe dokumenty wymagane przez Dziekanat.
   \item Dyplomant składa komplet dokumentów w~Dziekanacie.
 \end{enumerate}
@@ -1206,11 +1216,11 @@ Poniżej podajemy opis procedury, jaki zwykle promotor przedstawia dyplomantom t
 \subsection{Egzamin dyplomowy}
 \label{sec:dod:egzamin}
 
-Informacje\ky{EGDP} o~przebiegu egzaminu dyplomowego są dostępne na stronach Dziekanatu dla dyplomantów~\citedod{dyplomanci-dziekanat} i~w~Regulaminie studiów~\cite[Rozdział~XII]{regulamin-studiow}. Tu podamy skrót tych informacji, ponieważ zdarzają się pytania o~przebieg egzaminu.
+Informacje\ky{EGDP} o~przebiegu egzaminu dyplomowego są dostępne na stronach Dziekanatu dla dyplomantów~\citedod{dyplomanci-dziekanat} i~w~Regulaminie studiów~\citedod[Rozdział~XII]{regulamin-studiow}. Tu podamy skrót tych informacji, ponieważ zdarzają się pytania o~przebieg egzaminu.
 \begin{description}
   \item[Egzamin inżynierski i~magisterski] -- specjalność {\em Informatyka} (obydwa egzaminy) oraz {\em Informatyka i~ekonometria} (tylko egzamin magisterski). Losowane są dwa pytania, z~całości studiów i~ze specjalności, z~list podanych na stronie dla dyplomantów~\citedod{dyplomanci-dziekanat}. Trzecie pytanie, z~zakresu pracy dyplomowej, proponuje recenzent pracy. Podczas egzaminu dyplomant nie prezentuje pracy, miejsce prezentacji zajmuje to trzecie pytanie.
   \item[Egzamin licencjacki] -- specjalność {\em Informatyka i~ekonometria} (nie ma pracy licencjackiej). Losowane są trzy pytania, zgodnie z Regulaminem egzaminu licencjackiego~\citedod{dyplomanci-dziekanat}, z~list podanych na stronie dla dyplomantów~\citedod{dyplomanci-dziekanat}.
-  \item[Ocena z całości studiów] Sposób wyliczania oceny podano w~Regulaminie studiów~\cite[Rozdział~XIII]{regulamin-studiow}. Z~tej informacji jasno wynika, że dla oceny końcowej najważniejsza jest średnia ze studiów. Aby zdać, student musi dostać ocenę wyższą niż~$2.0$ z~każdego pytania.
+  \item[Ocena z całości studiów] Sposób wyliczania oceny podano w~Regulaminie studiów~\citedod[Rozdział~XIII]{regulamin-studiow}. Z~tej informacji jasno wynika, że dla oceny końcowej najważniejsza jest średnia ze studiów. Aby zdać, student musi dostać ocenę wyższą niż~$2.0$ z~każdego pytania.
 \end{description}
 
 
@@ -1219,8 +1229,8 @@ Informacje\ky{EGDP} o~przebiegu egzaminu dyplomowego są dostępne na stronach D
 \section{Słownik kluczy}
 \label{sec:dod:slownik}
 
-Klucze posortowanie są według symboli kluczy, nie tytułów rozdziałów lub akapitów.
-\begin{description}
+Klucze są posortowanie według symboli kluczy, nie tytułów rozdziałów lub akapitów.
+\begin{enumerate}[label={\color{gray}\tiny\arabic*~~}, ref={\arabic*}]
   \item{\kf{AKPT}} -- \hyperref[sec:dod:akapity]{Podział na akapity}
   \item{\kf{ANGJ}} -- \hyperref[sec:dod:jezyk-ang]{Język angielski i~tłumaczenia}
   \item{\kf{ANGK}} -- \hyperref[sec:dod:jezyk-ang-polskie-koncowki]{Słowa angielskie z polskimi końcówkami}
@@ -1287,8 +1297,8 @@ Klucze posortowanie są według symboli kluczy, nie tytułów rozdziałów lub a
   \item{\kf{STRT}} -- \hyperref[sec:dod:struktura]{Struktura dokumentu}
   \item{\kf{TBLE}} -- \hyperref[sec:dod:tabela]{Tabela}
   \item{\kf{TYTL}} -- \hyperref[sec:dod:tytul]{Tytuły}
-  \item{\kf{ZDNI}} -- \hyperref[sec:dod:zdaniem]{Wszystko jest zdaniem}
-\end{description}
+  \item{\kf{ZDNI}} -- \hyperref[sec:dod:zdaniem]{Wszystko jest zdaniem}\label{itm:ostatni-klucz}
+\end{enumerate}
 
 
 \newpage
@@ -1326,7 +1336,7 @@ Podamy komendy systemu uwag i~zamian i~wyniki ich działania.
 \item{\verb+\rplcr{odrzucona}{zaakceptowana}{Komentarz~F}+} $\rightarrow$ \rplcr{odrzucona}{zaakceptowana}{Komentarz~F+}
 \end{description}\mbox{}\vspace{\parskip}
 
-\noindent Wszystkie te komendy są włączane lub wyłączane komendą, którą należy umieścić w~preambule dokumentu:\\[2pt]
+\noindent Wszystkie te komendy są włączane lub wyłączane komendą do umieszczenia w~preambule dokumentu:\\[2pt]
 \verb+\SHOWREMARKStrue+\\[2pt]
 Zaprzeczenie ({\tt true} $\rightarrow$ {\tt false}), wykomentowanie lub usuniecie tej komendy spowoduje wyłączenie poniższych komend, zniknięcie komentarzy i~zaakceptowanie zmian. W~takim ustawieniu praca dyplomowa nadaje się do druku.\mbox{}\\[\parskip]
 
@@ -1359,11 +1369,13 @@ Komentarze nie są widoczne po umieszczeniu ich w~podpisach \verb+\caption{...}+
 Zmiany dotyczą przede wszystkim dodatku, klasy i~bibliografii. Dotyczą także głównego pliku, w~którym poprawki wynikają prawie wyłącznie ze zmian w~dodatku, a~czasem w~klasie. Modyfikacje są i~prawdopodobnie będą nadal wprowadzane zgodnie z~potrzebami. Wersje są wstecznie zgodne (założenie~\ref{itm:dod:zalozenie-niezmiennosci} w~rozdz.~\ref{sec:dod:klucze}). 
 
 \begin{description}
+\item[\rm 2026.12.10:~{\tt dodatek.tex}, {\tt SGGW-thesis.bib}, {\tt main.pdf}, {\tt main.tex}.]\mbox{}\linebreak Możliwe jest uproszczone \hyperref[sec:dod:cytowanie-przypisy]{cytowanie w~przypisach} -- rozdział~\ref{sec:dod:cytowanie-przypisy}. Prace nad tym będą kontynuowane. Trwa praca nad rozdziałem~\ref{sec:dod:ogolne-SI} o~\hyperref[sec:dod:ogolne-SI]{zasadach wykorzystania narzędzi generatywnej sztucznej inteligencji}. Całkowite rozdzielenie cytowań w~\hyperref[sec:dod:bibliografia-wiele]{poszczególnych bibliografiach} (Uwaga~\ref{itm:wielebib} w~\hyperref[sec:dod:bibliografia-wiele]{rozdziale o~wielu bibliografiach}). Paragrafy w~rozdziałach~\ref{sec:dod:bibliografia} o~\hyperref[sec:dod:bibliografia]{bibliografii} oraz~\ref{sec:dod:cytowanie} o~\hyperref[sec:dod:cytowanie]{cytowaniu} stały się podrozdziałami. Retusze w~{\tt SGGW-thesis.bib}, {\tt main.tex}. Wersja dodatku:~1.022. Wersja klasy:~1.092.
+\item[\rm 2026.11.12:~{\tt dodatek.tex}, {\tt SGGW-thesis.bib}, {\tt main.tex}, {\tt main.pdf}.]\mbox{}\linebreak Zmiany wynikające ze stopniowego zastępowania strony~\citedod{dyplomanci-dziekanat} stroną~\citedod{wii-dyplom} w~rozdziale~\ref{sec:dod:oddawanie}. Retusze w~{\tt main.tex}, {\tt SGGW-thesis.bib,}. Wersja dodatku:~1.021.
 \item[\rm 2026.11.03:~{\tt dodatek.tex}, {\tt main.pdf}, {\tt SGGW-thesis.bib}, {\tt main.tex}.]\mbox{}\linebreak Dodanie nowego rozdziału~\ref{sec:dod:ogolne-SI} o~\hyperref[sec:dod:ogolne-SI]{zasadach wykorzystania narzędzi generatywnej sztucznej inteligencji} (będzie jeszcze uzupełniany). Dodanie opisu dla wykonania \hyperref[sec:dod:bibliografia-SI]{wykazu narzędzi generatywnej sztucznej inteligencji}, co wymagało \hyperref[sec:dod:bibliografia-wiele]{podziału bibliografii na części} i~uzupełnienia opisu dla bibliografii i~cytowania. Przy tej okazji -- rozdzielenie literatury głównej pracy i~dodatku. Retusze w~dodatku. Wprowadzenie podanego rozdziału i~paragrafu to duża zmiana, zatem wersja dodatku:~1.020.
 \item[\rm 2026.10.14:~{\tt dodatek.tex}, {\tt main.pdf}, {\tt SGGW-thesis.bib}, {\tt main.tex}.]\mbox{}\linebreak Kontynuacja zmian wynikających z~nowej struktury Uczelni. Powstają strony Dziekanatu Centralnego~\citedod{dziekanat-uczelnia} i~strony dla dyplomantów WII~\citedod{wii-dyplom}, lecz nie zawierają jeszcze wszystkich informacji, jakie zawierała poprzednio istniejąca strona dziekanatu WZIM~\citedod{dyplomanci-dziekanat}, która stała sie archiwalną. Wersja dodatku:~1.014.
 \item[\rm 2026.10.06:~{\tt dodatek.tex}, {\tt main.pdf}, {\tt SGGW-thesis.bib}.] Pierwsze zmiany wynikające z nowej struktury Uczelni. Wśród adresów www nadal pozostaje odnośnik do strony dziekanatu WZIM~\citedod{dyplomanci-dziekanat}, która już nie działa, lecz jeszcze nie istnieje jego nowa wersja prezentująca podobne treści (nie zawierają ich nowe strony~\citedod{dziekanat-uczelnia}. Wersja dodatku:~1.013.
 \item[\rm 2026.09.29:~{\tt dodatek.tex}, {\tt main.pdf}.] Drobne poprawki redakcyjne. Wersja dodatku:~1.012. Wersja klasy bez zmian:~1.091
-\item[\rm 2026.09.07:~{\tt main.tex}, {\tt main.pdf}, {\tt dodatek.tex}, {\tt SGGW-thesis.cls}.] W~pliku głównym przestawienie nazwy Wydziału z~WZIM na WII. Drobne poprawki redakcyjne. Wersja dodatku:~1.011. Wersja klasy:~1.091
+\item[\rm 2026.09.07:~{\tt main.tex}, {\tt main.pdf}, {\tt dodatek.tex}, {\tt SGGW-thesis.cls}.] W~pliku głównym przestawienie nazwy Wydziału z~WZIM na WII. Drobne poprawki redakcyjne. Wersja dodatku:~1.011. Wersja klasy:~1.091.
 \item[\rm 2026.08.06:~{\tt dodatek.tex}, {\tt SGGW-thesis.bib}, {\tt main.pdf}.] Kilka poprawek i~kilka porządkujących zmian kolejności podrozdziałów. Uzupełnienia w~paragrafie o~\hyperref[sec:dod:cytowanie-przypisy]{cytowaniu w~przypisach}. Plany w~związku z~reorganizacją Uczelni w~sekcji~\ref{sec:dod:todo} \hyperref[sec:dod:todo]{Do zrobienia}. Wersja dodatku:~1.010. Wersja klasy bez zmian:~1.090.
 \item[\rm 2026.07.22:~{\tt dodatek.tex}, {\tt main.pdf}.] Wprowadzenie wszystkich uzupełnień w~poradniku pochodzących z~uwag z~nowszych i~dawniejszych prac. Zmiana wersji dodatku z~wersji beta na stabilną. Wersja dodatku:~1.000. Wersja klasy bez zmian:~1.090.
 \item[\rm 2026.07.18:~{\tt SGGW-thesis.cls}, {\tt main.tex}, {\tt main.pdf}.]\mbox{}\linebreak Umożliwienie wyboru nazwy wydziału: {\em Wydział Informatyki i~Inżynierii}, poza dotychczas dostępną nazwą {\em Wydział Zastosowań Informatyki i~Matematyki}. Drobne retusze w~Dodatku, zmiana nazwy i~zawartości przykładowego obrazu. Wersja klasy:~1.090, wersja dodatku:~0.640b.
@@ -1371,8 +1383,8 @@ Zmiany dotyczą przede wszystkim dodatku, klasy i~bibliografii. Dotyczą także 
 \item[\rm 2026.06.22:~{\tt dodatek.tex}, {\tt main.pdf}.] Uzupełnienia i~porządki w~poradniku i~wynikająca stąd zmiana w~{\tt main.pdf}. Wersja dodatku:~0.638b.
 \item[\rm 2026.06.21:~{\tt SGGW-thesis.cls}, {\tt main.tex}, {\tt dodatek.tex}, {\tt main.pdf}.]\mbox{}\linebreak Podstawowy \verb+\hypersetup{}+ przeniesiony do klasy, wyłączone ramki na hyperlinkach. Drobne retusze w~poradniku i~wynikająca stąd zmiana w~{\tt main.pdf}. Wersja klasy:~1.085, wersja dodatku:~0.637b.
 \item[\rm 2026.06.19:~{\tt SGGW-thesis.cls}, {\tt dodatek.tex}, {\tt main.pdf}.] Poprawki w~klasie w~komendach \verb+\edreminfoPL+, \verb+\keysinfoPL+ i~wynikający stąd retusz w~dodatku. Wersja klasy:~1.084, wersja dodatku:~0.636b.
-\item[\rm 2026.06.18:~{\tt dodatek.tex}, {\tt SGGW-thesis.cls}, {\tt SGGW-thesis.bib}, {\tt main.pdf}.] \mbox{}\linebreak Nowe porady, retusze w~kilku poradach. W~klasie w~komendzie \verb+\keysinfoPL+ zmiana odnośników do literatury na jeden adres z~\citedod{klasa-github} w~{\tt GitHub} podany jawnie. Wersja klasy:~1.083, wersja dodatku:~0.635b.
-\item[\rm 2026.06.17:~{\tt main.tex}, {\tt dodatek.tex}, {\tt SGGW-thesis.cls}, {\tt SGGW-thesis.bib}.] \mbox{}\linebreak Dodanie rozdziału~\ref{sec:dod:instrukcja-promotorzy} zawierającegp \hyperref[sec:dod:instrukcja-promotorzy]{instrukcję dla promotorów}, na końcu Poradnika. Uporządkowanie informacji o~dostępie do tego wzorca i~poradnika, z~nadaniem im formy pozycji w~bibliografii~\citedod{klasa-github, www-LC-klasaLaTeX}, co wymagało poprawek w~niemal wszystkich plikach. Wersja klasy:~1.082, wersja dodatku:~0.634b.
+\item[\rm 2026.06.18:~{\tt dodatek.tex}, {\tt SGGW-thesis.cls}, {\tt SGGW-thesis.bib}, {\tt main.pdf}.] \mbox{}\linebreak Nowe porady, retusze w~kilku poradach. W~klasie w~komendzie \verb+\keysinfoPL+ zmiana odnośników do literatury na jeden adres z~\cite{klasa-github} w~{\tt GitHub} podany jawnie. Wersja klasy:~1.083, wersja dodatku:~0.635b.
+\item[\rm 2026.06.17:~{\tt main.tex}, {\tt dodatek.tex}, {\tt SGGW-thesis.cls}, {\tt SGGW-thesis.bib}.] \mbox{}\linebreak Dodanie rozdziału~\ref{sec:dod:instrukcja-promotorzy} zawierającego \hyperref[sec:dod:instrukcja-promotorzy]{instrukcję dla promotorów}, na końcu Poradnika. Uporządkowanie informacji o~dostępie do tego wzorca i~poradnika, z~nadaniem im formy pozycji w~bibliografii~\cite{klasa-github, www-LC-klasaLaTeX}, co wymagało poprawek w~niemal wszystkich plikach. Wersja klasy:~1.082, wersja dodatku:~0.634b.
 \item[\rm 2026.06.15:~{\tt dodatek.tex}.] Dodanie wielu rozdziałów, podział niektórych. Poprawienie struktury dokumentu. Wersja dodatku:~0.633b. Jest to pierwsza wersja udostępniona do powszechnego użytku.
 \item[\rm 2026.06.11:~{\tt dodatek.tex}, {\tt SGGW-thesis.bib}.] W~rozdziale o~\hyperref[sec:dod:liczebniki]{liczebnikach} dodanie tematu {\em ilość czy liczba?} z~literaturą. Wersja dodatku:~0.632b. 
 \item[\rm 2026.06.10:~{\tt main.tex}, {\tt dodatek.tex}, {\tt SGGW-thesis.bib}.] Drobne retusze w~Dodatku, wersja~0.631b, i~wynikające z~nich uzupełnienia w~pliku literatury. Drobne retusze w~pliku głównym w~przypisach dotyczących obecnej wersji klasy. 
@@ -1390,10 +1402,11 @@ Zmiany dotyczą przede wszystkim dodatku, klasy i~bibliografii. Dotyczą także 
 \begin{enumerate}
   \item W związku z~reorganizacją SGGW w~2026 roku, w~ramach której powstał \href{https://wii.sggw.edu.pl}{Wydział Informatyki i~Inżynierii} przez połączenie \href{https://archiwumwzim.sggw.edu.pl/}{Wydziału Zastosowań Informatyki i~Matematyki} oraz \href{https://archiwumwip.sggw.edu.pl}{Wydziału Inżynierii Produkcji}, po ustaleniu adresów zasobów internetowych nowego dziekanatu i~zasad dotyczących prac dyplomowych, odpowiednio do zmian korygować treść i~literaturę.
   \begin{enumerate}
-    \item Uwzględnić zmiany adresów stron wynikające z~utworzenia nowego dziekanatu centralnego~\citedod{dziekanat-uczelnia} i~tej części dziekanatu, która pozostanie na nowym Wydziale~\citedod{wii-dyplom}, oraz zmiany wynikające z~prawdopodobnego zastępowania strony~\citedod{dyplomanci-uczelnia} stroną~\citedod{dyplomowanie-uczelnia}.
+    \item Uwzględnić zmiany adresów stron wynikające z~utworzenia nowego dziekanatu centralnego~\citedod{dziekanat-uczelnia} i~tej części dziekanatu, która pozostanie na nowym Wydziale~\citedod{wii-dyplom}, oraz zmiany wynikające z~zastępowania strony~\citedod{dyplomanci-dziekanat} stroną~\citedod{wii-dyplom} oraz z~przewidywanego zastępowania strony~\citedod{dyplomanci-uczelnia} stroną~\citedod{dyplomowanie-uczelnia}.
     \item O ile będzie zainteresowanie systemem \LaTeX{} w~specjalnościach pochodzących z~dotychczasowego Wydziału Inżynierii Produkcji, wprowadzać opisy dla prac inżynierskich i~magisterskich dla tych specjalności.
   \end{enumerate}
-  \item Uzupełnić rozdział~\ref{sec:dod:ogolne-SI} o~\hyperref[sec:dod:ogolne-SI]{zasadach wykorzystania narzędzi generatywnej sztucznej inteligencji}. Dodać przykłady oznaczeń w~notatkach w~stopce, w~tym w~podpisach rysunków i~tabel z~{\tt footnotemark} i~{\tt footnotetext}.
+  \item Uzupełnić rozdział~\ref{sec:dod:ogolne-SI} o~\hyperref[sec:dod:ogolne-SI]{zasadach wykorzystania narzędzi generatywnej sztucznej inteligencji}: dodać przykłady oznaczeń w~notatkach w~stopce, w~tym w~podpisach rysunków i~tabel z~{\tt \tbs{}footnotemark\{$\cdot$\}} i~{\tt \tbs{}footnotetext\{$\cdot$\}}.
+  \item Zakończyć prace nad \hyperref[sec:dod:cytowanie-przypisy]{cytowaniami w~przypisach}, rozdz.~\ref{sec:dod:cytowanie-przypisy}, i~jego integracji z~wykorzystaniem wielu spisów literatury.
   \item Uwzględnić prace licencjackie dla kierunku {\em Informatyka i ekonometria}, lub także dla innych kierunków. Powinno to mieć miejsce w~całym rozdziale~\ref{sec:dod:ogolne-porady}, a~szczególnie poprzez dodanie podrozdziału o~pracach licencjackich równoległego do rozdziałów~\ref{sec:dod:ogolne-praca-inzynierska} \hyperref[sec:dod:ogolne-praca-inzynierska]{o~pracy inżynierskiej} i~\ref{sec:dod:ogolne-praca-magisterska} \hyperref[sec:dod:ogolne-praca-magisterska]{o~pracy magisterskiej}.
 \end{enumerate}
 
