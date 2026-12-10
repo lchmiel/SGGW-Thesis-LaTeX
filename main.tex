@@ -1,5 +1,8 @@
 \documentclass{SGGW-thesis}
 
+% pominąć, to dla WinEdt
+% !BIB cmd = cmd.exe /c b.bat
+
 % Flagi typu pracy - ustaw jedną
 \INZYNIERSKAtrue
 %\LICENCJACKAtrue
@@ -25,8 +28,7 @@
 \pworkplace{Instytut Informatyki Technicznej\\Katedra Sztucznej Inteligencji}
 
 % Pakiety i ustawienia dla głównej pracy
-\usepackage{multibib} % dla GSI, który może być używany także w głównej pracy
-\newcites{gsi}{Narzędzia generatywnej sztucznej inteligencji}
+% ... wstaw tutaj
 % Pakiety i ustawienia dla głównej pracy - koniec
 
 % Pakiety i ustawienia dodane ze względu na Dodatek (\appendix).
@@ -41,8 +43,6 @@
 \usepackage{marginnote}
 \usepackage[labelformat=simple,labelfont=bf,font=normalsize]{subcaption}\renewcommand\thesubfigure{\alph{subfigure}}
 \usepackage{comment}
-\usepackage{multibib}
-\newcites{dod}{Bibliografia dodatku}
 \definecolor{SGGWclrCite}{rgb}{0.00,0.50,0.00}
 \definecolor{SGGWclrURL}{rgb}{0.00,0.00,0.50}
 \definecolor{SGGWclrLink}{rgb}{0.70,0.00,0.00}
@@ -53,6 +53,7 @@
 
 
 \begin{document}
+
 \maketitle
 \statementpage
 \abstractpage
@@ -175,7 +176,7 @@ z następujących pakietów:
 
 \chapter{Użycie}
 Ten rozdział może być traktowany jako swoista instrukcja dla studentów SGGW, którzy chcą wykorzystać opisywaną klasę przy pisaniu pracy dyplomowej. Wymagana będzie wiedza o
-tworzeniu dokumentów w \LaTeX-u, polecanym źródłem zdobycia takiej wiedzy jest~\cite{latexcompanion}\footnote{Bardzo dobre, a~łatwiej dostępe źródła, to książka elektroniczna~\cite{notsoshort} oraz jej tłumaczenie na język polski~\cite{notsoshortPL}.}. Pierwszy podrozdział opisuje jak zainstalować klasę w systemie
+tworzeniu dokumentów w \LaTeX-u, polecanym źródłem zdobycia takiej wiedzy jest~\cite{latexcompanion}\footnote{Bardzo dobre, a~łatwiej dostępne źródła, to książka elektroniczna~\cite{notsoshort} oraz jej tłumaczenie na język polski~\cite{notsoshortPL}.}. Pierwszy podrozdział opisuje jak zainstalować klasę w systemie
 operacyjnym Windows, a dokładniej w dystrybucji MiK\TeX. Drugi podrozdział przedstawia  potrzebne deklaracje, wykorzystywane w dokumencie, natomiast trzeci podrozdział
 demonstruje użycie komend wewnątrz środowiska \verb|document|.
 
@@ -205,7 +206,7 @@ spowoduje, że strona druga nie zostanie automatycznie wygenerowana jako pusta\f
 \item{\verb|\promotor| -- dane promotora pracy,}
 \item{\verb|\pworkplace| -- miejsce pracy promotora.}
 \end{enumerate}
-Przykładowa preambuła dokumentu wygląda następująco\footnote{Z zastrzeżeniem jak w~przypisie~\ref{not:nowekomendy}.}:\vspace{-0.85ex}
+Przykładowa preambuła dokumentu wygląda następująco\footnote{Z zastrzeżeniem jak w~przypisie~\ref{not:nowekomendy}.}\footnote{Obecnie w~strukturze Uczelni nie ma zakładów, więc tekst {\tt \tbs\tbs{}Zakład...} pomijamy.}\vspace{-0.85ex}
 \begin{verbatim}
 \documentclass{SGGW-thesis}
 \title{Stworzenie klasy LaTeX-owej do użytku przy pisaniu
@@ -234,7 +235,7 @@ generujących tytuły na stronie tytułowej, lecz trzeba je podać  osobno.
 \section{Wnętrze środowiska document}
 \label{sec:srodowisko-document}
 Środowisko \verb|document| zawiera treść pisanego dokumentu. Praca dyplomowa zaczyna się stroną tytułową, którą tworzymy komendą \verb|\maketitle|. Strona druga jest zależna
-od ilości osób będących autorami pracy. W przypadku samodzielnego tworzenia strona ta pozostaje pusta. Dla pracy dwuosobowej należy użyć komendy \verb|\twoppage| przyjmującej
+od ilości osób będących autorami pracy. W przypadku samodzielnego tworzenia strona ta pozostaje pusta. Dla pracy dwuosobowej\footnote{\label{not:wieluautorow}Obecnie możliwość pisania pracy dyplomowej przez dwie osoby istnieje tylko dla prac w~postaci artykułu naukowego~\cite[Załącznik -- Wytyczne\dots, \S2]{wymagania-100}, lub przez dwie lub trzy osoby dla prac na studiach pierwszego stopnia~\cite[Załącznik -- Wytyczne\dots, \S3]{wymagania-100}.} należy użyć komendy \verb|\twoppage| przyjmującej
 sześć parametrów:
 \begin{enumerate}
 \item{imię i nazwisko pierwszej osoby,}
@@ -244,7 +245,7 @@ sześć parametrów:
 \item{numer albumu drugiej osoby,}
 \item{numery rozdziałów pracy napisanych przez drugą osobę.}
 \end{enumerate}
-Gdy praca ma trzech autorów, należy skorzystać z komendy \verb|\threeppage| przyjmującej dziewięć parametrów. Pierwsze sześć z nich są identyczne jak w przypadku opisanej już
+Gdy praca ma trzech autorów$^{\ref{not:wieluautorow}}$, należy skorzystać z komendy \verb|\threeppage| przyjmującej dziewięć parametrów. Pierwsze sześć z nich są identyczne jak w przypadku opisanej już
 komendy \verb|\twoppage|, natomiast pozostałe to:
 \begin{enumerate}\addtocounter{enumi}{6}
 \item{imię i nazwisko trzeciej osoby,}
