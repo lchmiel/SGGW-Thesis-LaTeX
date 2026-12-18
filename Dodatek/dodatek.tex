@@ -1,8 +1,9 @@
 \appendix
 
-\newcommand{\SGGWappendixVersion}{1.022}
+\newcommand{\SGGWappendixVersion}{1.023}
 
 % definicje dodane ze względu na Dodatek (\appendix), zbędne w głównej pracy
+\graphicspath{{Dodatek/}} % aby porządkować strukturę katalogów 
 \newcommand{\kf}[1]{{\tt {\#{#1}}}}
 \newcommand{\ky}[1]{\marginnote{\kf{#1}}}
 \newcommand{\negat}[1]{{\color{red}\sout{#1}}}
@@ -246,17 +247,54 @@ Jeśli przedmiotem naszych badań jest GSI, danymi są prompty, a~wynikami są w
 Zobacz również rozdział o~\hyperref[sec:dod:bibliografia-SI]{wykazie narzędzi generatywnej sztucznej inteligencji}.
 
 
-\subsubsection{Przykłady korzystania z~narzędzi~SI}
+\subsubsection{Przykłady oznaczania obiektów wygenerowanych przez~SI}
 \label{sec:dod:ogolne-SI-przyklady}
 
-\ky{OPSP}??? Przykłady takich oznaczeń\dots ???
+Pokażemy\ky{OPSP} przykłady oznaczenia wyniku działania narzędzia generatywnej sztucznej inteligencji dla przypadku, gdy te elementy są fragmentami tekstu lub obiektu pływającego, którego tutaj przykładem będzie obraz. Oznaczenia są zgodne z~zaleceniami podanymi w~Okólniku~\citedod[\S~3, \S~4]{zasady-generatywnej-SI-Okolnik}. Jak wynika z~tych zaleceń, podawanie promptu nie jest konieczne, ale jeśli jest to uzasadnione, to  można go podać.
 
-{\footnotesize Teksty z cytowań:\\
-Z głównego:~``\printbibentry{wymagania-100}''.\\
-Z dodatku: ``\printbibentry{zasady-generatywnej-SI-Okolnik}''.\\
-Z SI: ``\printbibentry{ChatGPT61Sol}''.
-}
+Zasady -- opis, wyjaśnienia, formaty oznaczeń -- należy uzgodnić z~opiekunem pracy~\citedod[\S~7]{zasady-generatywnej-SI-Okolnik}. Dlatego konwencje zaproponowane tutaj są zgodne z~Okólnikiem~\citedod{zasady-generatywnej-SI-Okolnik} w~stopniu, na jaki pozwala konstrukcja i~zasady używania systemu \LaTeX. 
 
+W~naszych przykładach tekst będzie wyróżniony czcionką pochyłą {\sl slanted} {\tt \tbs{}sl} (nie italikiem). Oczywiście, prompty i~wyniki można wydzielić z~tekstu jako osobne akapity lub inaczej, zgodnie ze zdrowym rozsądkiem.
+
+Zgodnie z~\citedod{zasady-generatywnej-SI-Okolnik}, tekst powinien być zaopatrzony w~odpowiedni przypis. Tu pokazujemy konstrukcję takiego przypisu, przy czym skorzystamy z~tego, że używane przez nas narzędzia są już umieszczone w~spisie bibliografii ,,\hyperref[sec:dod:bibliografia-SI]{Narzędzia generatywnej sztucznej inteligencji}'' opisanej w~rozdziale~\ref{sec:dod:bibliografia-SI}. W~przykładach skorzystamy z~komendy {\tt \tbs{}printbibentry\{\}}, która generuje tekst będący opisem pozycji bibliograficznej, jaki znalazł się w~tym spisie, i~jaki powinien obowiązkowo zawierać dokładną informację o~wersji narzędzia. 
+
+Data 2026.12.17 jest datą uzyskania wyniku, którą musimy podać w~przypisie, natomiast data w~nawiasach kwadratowych pochodzi z~opisu pozycji bibliograficznej dla użytego narzędzia SI. 
+
+W~przypisie to tekstu wygenerowanego przez {\tt \tbs{}printbibentry\{\}} dopisujemy jeszcze cytowanie ze spisu narzędzi sztucznej inteligencji {\tt \tbs{}citegsi\{\}}, aby było łatwiej znaleźć tę pozycję w~tym spisie (nie jest to konieczne i~wydaje się zawiłe, ale jak widać w~przykładach, ma sens).
+
+
+\paragraph{Tekst wygenerowany i~nie zmieniony przez Dyplomanta}
+
+Przykład~\citedod[\S~2]{zasady-generatywnej-SI-Okolnik}: ``Za pomocą promptu: {\sl Tu podać prompt} uzyskano następujący wynik: {\sl Tekst będący nie przetworzonym wynikiem działania dla tego promptu\dots}\footnote{\printbibentry{ChatGPT61Sol}\citegsi{ChatGPT61Sol}, 2026.12.17.}''. 
+
+Przykład: ``{\sl Tekst będący nie przetworzonym wynikiem działania generatywnej sztucznej inteligencji\dots}\footnote{\printbibentry{ChatGPT61Sol}\citegsi{ChatGPT61Sol}, 2026.12.17.}''  
+
+\paragraph{Tekst wygenerowany i~przetworzony przez Dyplomanta}
+
+Przykład~\citedod[\S~3]{zasady-generatywnej-SI-Okolnik}: ``{\sl Tekst będący wynikiem działania generatywnej sztucznej inteligencji, przetworzony przez Dyplomanta, który należy opisać przypisem o~nieco innej treści\dots}\footnote{Fragment powstał przy wykorzystaniu narzędzia:~\printbibentry{ChatGPT61Sol}\citegsi{ChatGPT61Sol}, 2026.12.17.}''  
+
+\paragraph{Tekst wygenerowany zawierający odnośniki zewnętrzne}
+
+W~tym przykładzie w~wygenerowanej treści znajduje się odnośnik do źródła zewnętrznego~\citedod{Cappello2023}. To źródło należy również podać w~odnośniku opisującym wygenerowaną treść. Zwróćmy uwagę na to, że samo zacytowanie źródła dla Scopus~AI~\citegsi{Scopus-AI} przez {\tt \tbs{}citegsi\{\}} powoduje, że to narządzie znajdzie się w~\hyperref[sec:dod:bibliografia-SI]{Wykazie narzędzi generatywnej sztucznej inteligencji}. Zwróćmy również uwagę na to, że w~odnośniku podajemy treść opisu pozycji bibliografii~\citedod{Cappello2023} i~samo cytowanie tej pozycji.
+
+Przykład~\citedod[\S~4]{zasady-generatywnej-SI-Okolnik}: ``{\sl Tekst będący wynikiem działania generatywnej sztucznej inteligencji zawierający odnośnik do zewnętrznego źródła\citedod{Cappello2023} przetworzony przez Dyplomanta\dots}\footnote{Fragment powstał przy wykorzystaniu narzędzia:~\printbibentry{Scopus-AI}\citegsi{Scopus-AI}, 2026.12.17. Źródło:~\printbibentry{Cappello2023}~\citedod{Cappello2023}.}''. Jeśli jest więcej źródeł, w~przypisie zamiast ``Źródło'' piszemy ``Źródła'' i~podajemy je wszystkie.
+
+
+\paragraph{Obiekt pływający}
+
+Względem poprzednich przykładów występuje taka trudność, że w~podpisach obiektów pływających nie wolno umieszczać przypisów, ponieważ koenda {\tt \tbs{}footnote\{\}} mogłaby zaburzać proces sporządzania spisów rysunków. Dlatego skorzystamy z~konstrukcji {\tt \tbs{}footnotemark\{\}}, {\tt \tbs{}footnotetext\{\}}. Przy tym, komendę {\tt \tbs{}footnotemark\{\}} zabezpieczamy otaczając ją komendą {\tt \tbs{}protect\{\}}, a~rysunek zaopatrujemy w~opcjonalny parametr zawierający ten sam podpis, ale bez przypisu. Wynik ilustruje Rysunek~\ref{fig:dod:wygenerowany-rysunek}.
+\begin{figure}[b]
+  \centering
+  \includegraphics[width=0.45\textwidth]{Obraz-przykladowy.jpg}
+  \caption[Podpis rysunku wygenerowanego za pomocą SI]{% wykomentowujemy początkowy biały znak, który psuje formatowanie podpisu
+    Podpis rysunku wygenerowanego za pomocą SI należy zaopatrzyć w~odnośnik wskazujący wykorzystane narzędzie\protect{\footnotemark{}}\dots
+  }
+  \label{fig:dod:wygenerowany-rysunek}
+\end{figure}
+\footnotetext{Rysunek~\ref{fig:dod:wygenerowany-rysunek} powstał przy wykorzystaniu narzędzia:~\printbibentry{ChatGPT61Sol}\citegsi{ChatGPT61Sol}, 2026.12.17.}
+Należy zadbać o to, aby przypis znalazł się na tej samej stronie, co rysunek.
+
+Analogicznie postępujemy w~przypadku innych \hyperref[sec:dod:plywajace]{obiektów pływających} opisanych w~rozdziale~\ref{sec:dod:plywajace}.
 \newpage
 
 
@@ -1396,6 +1434,7 @@ Komentarze nie są widoczne po umieszczeniu ich w~podpisach \verb+\caption{...}+
 Zmiany dotyczą przede wszystkim dodatku, klasy i~bibliografii. Dotyczą także głównego pliku, w~którym poprawki wynikają prawie wyłącznie ze zmian w~dodatku, a~czasem w~klasie. Modyfikacje są i~prawdopodobnie będą nadal wprowadzane zgodnie z~potrzebami. Wersje są wstecznie zgodne (założenie~\ref{itm:dod:zalozenie-niezmiennosci} w~rozdz.~\ref{sec:dod:klucze}). 
 
 \begin{description}
+\item[\rm 2026.12.18:~{\tt dodatek.tex}, {\tt SGGW-thesis.bib}, {\tt main.pdf}.] Ukończono rozdz.~\ref{sec:dod:ogolne-SI-zasady} o~\hyperref[sec:dod:ogolne-SI-zasady]{zasadach korzystania z~narzędzi generatywnej sztucznej inteligencji} wraz z~\hyperref[sec:dod:ogolne-SI-przyklady]{przykładami} w~rozdz.~\ref{sec:dod:ogolne-SI-przyklady}. Odpowiednio uzupełniono {\tt SGGW-thesis.bib}. Wersja dodatku:~1.023. Wersja klasy bez zmian:~1.092.
 \item[\rm 2026.12.10:~{\tt dodatek.tex}, {\tt SGGW-thesis.bib}, {\tt main.pdf}, {\tt main.tex}.]\mbox{}\linebreak Możliwe jest uproszczone \hyperref[sec:dod:cytowanie-przypisy]{cytowanie w~przypisach} -- rozdział~\ref{sec:dod:cytowanie-przypisy}. Prace nad rozwojem tego stylu cytowania będą kontynuowane. Trwa praca nad rozdziałem~\ref{sec:dod:ogolne-SI} o~\hyperref[sec:dod:ogolne-SI]{korzystaniu z~narzędzi generatywnej sztucznej inteligencji}. Całkowite rozdzielenie cytowań w~\hyperref[sec:dod:bibliografia-wiele]{poszczególnych bibliografiach} (Uwaga~\ref{itm:wielebib} w~\hyperref[sec:dod:bibliografia-wiele]{rozdziale o~wielu bibliografiach}). Paragrafy w~rozdziałach~\ref{sec:dod:bibliografia} o~\hyperref[sec:dod:bibliografia]{bibliografii} oraz~\ref{sec:dod:cytowanie} o~\hyperref[sec:dod:cytowanie]{cytowaniu} stały się podrozdziałami. Retusze w~{\tt SGGW-thesis.bib}, {\tt main.tex}. Wersja dodatku:~1.022. Wersja klasy:~1.092.
 \item[\rm 2026.11.12:~{\tt dodatek.tex}, {\tt SGGW-thesis.bib}, {\tt main.tex}, {\tt main.pdf}.]\mbox{}\linebreak Zmiany wynikające ze stopniowego zastępowania strony~\citedod{dyplomanci-dziekanat} stroną~\citedod{wii-dyplom} w~rozdziale~\ref{sec:dod:oddawanie}. Retusze w~{\tt main.tex}, {\tt SGGW-thesis.bib,}. Wersja dodatku:~1.021.
 \item[\rm 2026.11.03:~{\tt dodatek.tex}, {\tt main.pdf}, {\tt SGGW-thesis.bib}, {\tt main.tex}.]\mbox{}\linebreak Dodanie nowego rozdziału~\ref{sec:dod:ogolne-SI} o~\hyperref[sec:dod:ogolne-SI]{zasadach wykorzystania narzędzi generatywnej sztucznej inteligencji} (będzie jeszcze uzupełniany). Dodanie opisu dla wykonania \hyperref[sec:dod:bibliografia-SI]{wykazu narzędzi generatywnej sztucznej inteligencji}, co wymagało \hyperref[sec:dod:bibliografia-wiele]{podziału bibliografii na części} i~uzupełnienia opisu dla bibliografii i~cytowania. Przy tej okazji -- rozdzielenie literatury głównej pracy i~dodatku. Retusze w~dodatku. Wprowadzenie podanego rozdziału i~paragrafu to duża zmiana, zatem wersja dodatku:~1.020.
@@ -1434,9 +1473,8 @@ Zmiany dotyczą przede wszystkim dodatku, klasy i~bibliografii. Dotyczą także 
     \item Uwzględnić zmiany adresów stron wynikające z~utworzenia nowego dziekanatu centralnego~\citedod{dziekanat-uczelnia} i~tej części dziekanatu, która pozostanie na nowym Wydziale~\citedod{wii-dyplom}, oraz zmiany wynikające z~zastępowania strony~\citedod{dyplomanci-dziekanat} stroną~\citedod{wii-dyplom} oraz z~przewidywanego zastępowania strony~\citedod{dyplomanci-uczelnia} stroną~\citedod{dyplomowanie-uczelnia}.
     \item O ile będzie zainteresowanie systemem \LaTeX{} w~specjalnościach pochodzących z~dotychczasowego Wydziału Inżynierii Produkcji, wprowadzać opisy dla prac inżynierskich i~magisterskich dla tych specjalności.
   \end{enumerate}
-  \item Uzupełnić rozdział~\ref{sec:dod:ogolne-SI} o~\hyperref[sec:dod:ogolne-SI]{zasadach wykorzystania narzędzi generatywnej sztucznej inteligencji}: dodać przykłady oznaczeń w~notatkach w~stopce, w~tym w~podpisach rysunków i~tabel z~{\tt \tbs{}footnotemark\{$\cdot$\}} i~{\tt \tbs{}footnotetext\{$\cdot$\}}.
-  \item Zakończyć prace nad \hyperref[sec:dod:cytowanie-przypisy]{cytowaniami w~przypisach}, rozdz.~\ref{sec:dod:cytowanie-przypisy}, i~jego integracji z~wykorzystaniem wielu spisów literatury.
   \item Uwzględnić prace licencjackie dla kierunku {\em Informatyka i ekonometria}, lub także dla innych kierunków. Powinno to mieć miejsce w~całym rozdziale~\ref{sec:dod:ogolne-porady}, a~szczególnie poprzez dodanie podrozdziału o~pracach licencjackich równoległego do rozdziałów~\ref{sec:dod:ogolne-praca-inzynierska} \hyperref[sec:dod:ogolne-praca-inzynierska]{o~pracy inżynierskiej} i~\ref{sec:dod:ogolne-praca-magisterska} \hyperref[sec:dod:ogolne-praca-magisterska]{o~pracy magisterskiej}.
+  \item Zakończyć prace nad \hyperref[sec:dod:cytowanie-przypisy]{cytowaniami w~przypisach}, przydatnych dla kierunku {\em Informatyka i Ekonometria}, rozdz.~\ref{sec:dod:cytowanie-przypisy}, i~jego integracji z~wykorzystaniem wielu spisów literatury.
 \end{enumerate}
 
 
