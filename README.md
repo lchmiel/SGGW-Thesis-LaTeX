@@ -47,7 +47,9 @@ Names of other departments may be introduced as needed.
 As a preparation for changes resulting from Regulation 120 of the Rector of SGGW of 15.12.2026, versus Regulation 100 of 22.09.2021, several options to the class were introduced. Options in square brackets are defaults at present.
 
 [justify], flushleft - text alignment
+
 [serif], sansserif - font type
+
 [zarzadzenie100], zarzadzenie120 - regulation number
 
 At present, no option is equivalent to justify, serif: as previously, Regulation 100.

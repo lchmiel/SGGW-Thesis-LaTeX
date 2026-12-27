@@ -15,5 +15,15 @@
     \WIItrue  % dla Wydziału Informatyki i Inżynierii
     \WZIMtrue % dla Wydziału Zastosowań Informatyki i Matematyki
 
-    % Nazwy innych wydziałów mogą być wprowadzone według zapotrzebowania.
+    Nazwy innych wydziałów mogą być wprowadzone według zapotrzebowania.
+
+2. Zmiana sposobu wyrównywania tekstu i wybór typu czcionki
+
+    Jako przygotowanie do zmian wprowadzanych przez Zarządzenie nr 120 Rektora SGGW z 15.12.2026 
+    względem Zarządzenia 100 z 22.09.2021, wprowadzono opcje klasy [obecnie domyślne]:
+        [justify], flushleft - wyrównanie linii
+        [serif], sansserif - typ czcionki
+        [zarzadzenie100], zarzadzenie120 - zasady
+    Domyślnie jest ustawione zarzadzenie100, czyli justify, serif.
+
 
