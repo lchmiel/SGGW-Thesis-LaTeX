@@ -1,7 +1,14 @@
-\documentclass{SGGW-thesis}
+\documentclass{SGGW-thesis} % zobacz readme
+%\documentclass[flushleft]{SGGW-thesis}
+%\documentclass[flushleft,sansserif]{SGGW-thesis}
+%\documentclass[flushleft]{SGGW-thesis}
+%\documentclass[justify,sansserif]{SGGW-thesis}
+%\documentclass[justify,serif]{SGGW-thesis}
+%\documentclass[zarzadzenie100]{SGGW-thesis}
+%\documentclass[zarzadzenie120]{SGGW-thesis}
 
 % pominąć, to dla WinEdt
-% !BIB cmd = cmd.exe /c b.bat
+% !BIB cmd = cmd.exe /c bib.bat
 
 % Flagi typu pracy - ustaw jedną
 \INZYNIERSKAtrue
@@ -13,22 +20,23 @@
 %\WZIMtrue
 
 \title{Stworzenie klasy \LaTeX-owej\\do użytku przy pisaniu\\pracy dyplomowej w~SGGW}
-\Etitle{Creation of the \LaTeX\ Class to Use When Writing a Thesis\\at the Warsaw University of Life Sciences -- SGGW}
+\Etitle{Creation of the \LaTeX\ Class to Use When Writing a~Thesis\\at the Warsaw University of Life Sciences -- SGGW}
 \author{Łukasz Adamczyk}
 \date{2017% Przypis usunąć odtąd
-\footnote{Ten dokument skompilowano \today{} z klasą {\tt SGGW-thesis} w wersji \SGGWthesisVersion. Różni się ona od opisanej tutaj, lecz różnice w~korzystaniu z~niej są małe -- proszę przeczytać plik {\tt readme}.\\
-\indent Aktualną wersję klasy można pobrać z~repozytorium~\cite{klasa-github} (rekomendowane) lub ze strony~\cite{www-LC-klasaLaTeX}.\\
-\indent Ta wersja pracy zawiera użyteczny \hyperref[sec:dod:dodatek]{Dodatek~}\ref{sec:dod:dodatek}. Zawiera także przypisy, w~których wyjaśniono różnice między wersją pierwotną z~2017 roku przygotowaną dla WZIM, a~obecną dla WII.\\
-\indent {\bf W~Państwa pracach należy usunąć cały ten przypis.}}% Przypis usunąć dotąd
+\footnote{Ten dokument skompilowano \today{} z~klasą {\tt SGGW-thesis} w~wersji \SGGWthesisVersion. Różni się ona od opisanej tutaj, lecz różnice w~korzystaniu z~niej są małe -- proszę przeczytać plik {\tt readme}.\\
+\wetnij Aktualną wersję klasy można pobrać z~repozytorium~\cite{klasa-github} (rekomendowane) lub ze strony~\cite{www-LC-klasaLaTeX}.\\
+\wetnij Ta wersja pracy zawiera użyteczny \hyperref[sec:dod:dodatek]{Dodatek~}\ref{sec:dod:dodatek}. Zawiera także przypisy, w~których wyjaśniono różnice między wersją pierwotną z~2017 roku przygotowaną dla WZIM, a~obecną dla WII.\\
+\wetnij {\bf W~Państwa pracach należy usunąć cały ten przypis.}}% Przypis usunąć dotąd
 }
 \album{154833}
 \thesis{Praca dyplomowa na kierunku:}
 \course{Informatyka}
 \promotor{dra hab.\ inż.\ Leszka Chmielewskiego, prof.\ SGGW}
-\pworkplace{Instytut Informatyki Technicznej\\Katedra Sztucznej Inteligencji}
+\pworkplace{Katedra Sztucznej Inteligencji}
 
 % Pakiety i ustawienia dla głównej pracy
 % ... wstaw tutaj
+\newcites{gsi}{Narzędzia generatywnej sztucznej inteligencji} % jeśli spis narzędzi SI jest potrzebny, #BBSI, #BBWB
 % Pakiety i ustawienia dla głównej pracy - koniec
 
 % Pakiety i ustawienia dodane ze względu na Dodatek (\appendix).
@@ -43,12 +51,7 @@
 \usepackage{marginnote}
 \usepackage[labelformat=simple,labelfont=bf,font=normalsize]{subcaption}\renewcommand\thesubfigure{\alph{subfigure}}
 \usepackage{comment}
-\definecolor{SGGWclrCite}{rgb}{0.00,0.50,0.00}
-\definecolor{SGGWclrURL}{rgb}{0.00,0.00,0.50}
-\definecolor{SGGWclrLink}{rgb}{0.70,0.00,0.00}
-\definecolor{SGGWclrFile}{rgb}{0.50,0.00,0.50} % dark magenta
-% W Państwa pracach ustawienia kolorów w PDF należy usunąć, bo kolory nie są korzystne w druku.
-\hypersetup{colorlinks=true, linkcolor=SGGWclrLink,citecolor=SGGWclrCite,urlcolor=SGGWclrURL,filecolor=SGGWclrFile}
+\newcites{dod}{Bibliografia dodatku} % osobna bibliografia Dodatku
 % Pakiety i ustawienia dodane ze względu na Dodatek - koniec
 
 
@@ -57,13 +60,13 @@
 \maketitle
 \statementpage
 \abstractpage
-{Stworzenie klasy \LaTeX-owej do użytku przy pisaniu pracy dyplomowej w SGGW}
-{Tematem niniejszej pracy było zaimplementowanie klasy \LaTeX-owej pozwalającej na formatowanie tekstu zgodnie z wytycznymi nałożonymi przez uczelnię. Praca zawiera dwie
-główne części. Pierwsza z nich zawiera opis najważniejszych aspektów implementacji klasy. Natomiast druga część skupia się na sposobie użycia klasy przez osoby piszące prace
+{Stworzenie klasy \LaTeX-owej do użytku przy pisaniu pracy dyplomowej w~SGGW}
+{Tematem niniejszej pracy było zaimplementowanie klasy \LaTeX-owej pozwalającej na formatowanie tekstu zgodnie z~wytycznymi nałożonymi przez uczelnię. Praca zawiera dwie
+główne części. Pierwsza z~nich zawiera opis najważniejszych aspektów implementacji klasy. Natomiast druga część skupia się na sposobie użycia klasy przez osoby piszące prace
 dyplomowe.}
 {LaTeX, klasa, praca dyplomowa, implementacja, SGGW, Szkoła Główna Gospodarstwa Wiejskiego}
-{Creation of the \LaTeX\ Class to be Used When Writing a Thesis at the Warsaw University of Life Sciences -- SGGW}
-{The subject of this study was to implement a \LaTeX\ class that allows for text formatting according to the guidelines imposed by the University. The work consists of two
+{Creation of the \LaTeX\ Class to be Used When Writing a~Thesis at the Warsaw University of Life Sciences -- SGGW}
+{The subject of this study was to implement a~\LaTeX\ class that allows for text formatting according to the guidelines imposed by the University. The work consists of two
 main parts. The first one describes the most important aspects of the implementation. The second part focuses on how to use the class by people writing the theses.}
 {LaTeX, class, thesis, implementation, SGGW, Warsaw University of Life Sciences}
 
@@ -83,38 +86,38 @@ main parts. The first one describes the most important aspects of the implementa
 \label{sec:motywacja}
 
 \footnote{Pierwotna wersja klasy oraz ten dokument były przygotowane dla Wydziału Zastosowań Informatyki i~Matematyki -- WZIM. Obecnie klasa wspiera Wydział Informatyki i~Inżynierii -- WII, oraz umożliwia dość łatwe dodanie innych Wydziałów.}%
-Pisanie pracy dyplomowej oprócz oczywistego aspektu przekazywania informacji wiąże się także z odpowiednim sformatowaniem tekstu według zasad narzuconych przez uczelnię\footnote{W~pierwotnej wersji klasy było to Zarządzenie nr~34 Rektora SGGW~\cite{wymagania}. Obecnie klasa wspiera wymagania zgodne z~Zarządzeniem nr 100 Rektora SGGW~\cite{wymagania-100}.}. Jednym z narzędzi ułatwiających formatowanie jest \LaTeX, system składania dokumentów opierający się na paradygmacie WYSIWYM (ang.\ {\em What You See Is What You Mean}) co oznacza, że pisząc tekst określamy rolę dla każdego fragmentu danych, a~\LaTeX\ zajmuje się odpowiednią prezentacją. W przypadku Szkoły Głównej Gospodarstwa Wiejskiego w~Warszawie oczekiwania pod względem formatowania dokumentu silnie odbiegają od standardowych rozwiązań zaimplementowanych w~\LaTeX-u\footnote{W wersji pracy z~2017 roku potraktowano słowo \LaTeX{} jak skrótowiec i~zastosowano pisownię: w~\LaTeX-u, \LaTeX-a. Obecnie przyjęto by, że \LaTeX{} jest nazwą zasymilowaną w~języku polskim, i~zastosowano by pisownię: w~\LaTeX{}u, \LaTeX{}a. Tu pozostawiono oryginalną wersję z~roku 2017.}, dlatego postanowiłem stworzyć klasę {\tt SGGW-thesis}, która pomaga w~stworzeniu pracy dyplomowej spełniającej oczekiwania Uczelni\footnote{W pierwotnej wersji pracy nie było tego rozdziału, zaś rozdział~\ref{sec:cel-zakres} miał numer~\ref{sec:motywacja}. Był to błąd, gdyż nie powinien mieć miejsca podział rozdziału na jeden podrozdział.}\footnote{Tu użyto komendy {\tt \textbackslash{}hypersetup}, m.\ in. dla zdefiniowania kolorów aktywnych tekstów, użytecznego szczególnie w~Dodatku~\ref{sec:dod:dodatek}. W~Państwa pracach nie trzeba używać tej komendy.}.
+Pisanie pracy dyplomowej oprócz oczywistego aspektu przekazywania informacji wiąże się także z~odpowiednim sformatowaniem tekstu według zasad narzuconych przez uczelnię\footnote{W~pierwotnej wersji klasy było to Zarządzenie nr~34 Rektora SGGW~\cite{wymagania}, następnie Zarządzenie nr 100~\cite{wymagania-100}, a~obecnie trwają prace nad wymaganiami wg Zarządzenia nr 120~\cite{wymagania-120}.}. Jednym z~narzędzi ułatwiających formatowanie jest \LaTeX, system składania dokumentów opierający się na paradygmacie WYSIWYM (ang.\ {\em What You See Is What You Mean}) co oznacza, że pisząc tekst określamy rolę dla każdego fragmentu danych, a~\LaTeX\ zajmuje się odpowiednią prezentacją. W~przypadku Szkoły Głównej Gospodarstwa Wiejskiego w~Warszawie oczekiwania pod względem formatowania dokumentu silnie odbiegają od standardowych rozwiązań zaimplementowanych w~\LaTeX-u\footnote{W wersji pracy z~2017 roku uważano słowo \LaTeX{} za skrótowiec i~zastosowano pisownię: w~\LaTeX-u, \LaTeX-a. Obecnie przyjęto by, że \LaTeX{} jest nazwą zasymilowaną w~języku polskim, co implikuje pisownię: w~\LaTeX{}u, \LaTeX{}a. Tu pozostawiono oryginalną wersję z~roku 2017.}, dlatego postanowiłem stworzyć klasę {\tt SGGW-thesis}, która pomaga w~stworzeniu pracy dyplomowej spełniającej oczekiwania Uczelni\footnote{W pierwotnej wersji pracy nie było tego rozdziału, zaś rozdział~\ref{sec:cel-zakres} miał numer~\ref{sec:motywacja}. Był to błąd, gdyż nie powinien mieć miejsca podział rozdziału na jeden podrozdział.}.
 
 
 \section{Cel i zakres pracy}
 \label{sec:cel-zakres}
 Praca ma na celu zaimplementowanie klasy \LaTeX-owej, której użycie znacznie ułatwia formatowanie pracy dyplomowej pisanej w~Szkole Głównej Gospodarstwa Wiejskiego. Wynikową
-klasę cechować będzie zwięzłość oraz czytelność. Cechy te powinny ułatwić zmianę implementacji w przypadku modyfikacji wymagań stawianych przez uczelnię. Treść pracy zawierać
+klasę cechować będzie zwięzłość oraz czytelność. Cechy te powinny ułatwić zmianę implementacji w~przypadku modyfikacji wymagań stawianych przez uczelnię. Treść pracy zawierać
 będzie opis najważniejszych fragmentów implementacji oraz przewodnik użycia klasy przy pisaniu prac dyplomowych. Ponadto ta praca inżynierska zostanie napisana przy użyciu
-opisywanej klasy i stanowić będzie swoistą wizytówkę jej działania.
+opisywanej klasy i~stanowić będzie swoistą wizytówkę jej działania.
 
 
 \chapter{Implementacja}
 \label{sec:implementacja}
 W tym rozdziale przedstawiono techniczne aspekty implementacji. Większość wiedzy na temat implementacji własnej klasy \LaTeX-owej zaczerpnięto z~wzorca~\cite{latexclass}\footnote{O~bibliografii napisano w~przypisie~\ref{not:bibTeX}, str.~\pageref{not:bibTeX}.}. Opisywana
-klasa została oparta na standardowej klasie \LaTeX-owej \verb|report|, z której dziedziczy zachowania nie określone w kodzie źródłowym klasy. Główne elementy implementacji,
+klasa została oparta na standardowej klasie \LaTeX-owej \verb|report|, z~której dziedziczy zachowania nie określone w~kodzie źródłowym klasy. Główne elementy implementacji,
 pozwalającej na odpowiednie formatowanie dokumentu, to:
 \begin{enumerate} [label=\alph*.]
 \item{implementacja dodatkowych zmiennych,}
 \item{reimplementacja komendy \verb|\maketitle|,}
 \item{implementacja dodatkowych komend: \verb|\twoppage|, \verb|\threeppage|,
-\linebreak \verb|\statementpage|, \verb|\abstractpage| oraz \verb|\beforelastpage|,}\label{itm:implementacja}
+\newline \verb|\statementpage|, \verb|\abstractpage| oraz \verb|\beforelastpage|,}\label{itm:implementacja}
 \item{konfiguracja pakietów standardowych \LaTeX-a.}
 \end{enumerate}
 Powyższe elementy opisano w~rozdziałach~\ref{sec:dodatkowe-zmienne}-\ref{sec:konfiguracja-pakietow}.
 
-Klasa zawiera teksty w języku polskim, z polskimi znakami. Wszystkie polskie znaki sa generowane odpowiednimi makrami \TeX-a, na przykład  ć=\verb|\'{c}|, ł=\verb|{\l}|,
-ą=\verb|\k{a}|\footnote{\label{not:UTF8}W~obecnej wersji nie ma to miejsca. Wszystkie polskie litery są pisane w kodowaniu UTF8, które jest standardem i~jego zastosowanie nie powoduje problemów z~przenośnością dokumentów.}. Dzięki temu jest ona zapisana w~pliku w~kodzie ASCII, co zabezpiecza ją przed uszkodzeniem w~przypadku przenoszenia między różnymi platformami\footnote{Nieaktualne, patrz notatka~\ref{not:UTF8}.}. Oczywiście, najwygodniej jest pisać samą prace dyplomową w~kodowaniu {\tt UTF8} z~polskimi znakami wprowadzanymi wprost z~klawiatury, co jest wspieranie przez klasę.
+Klasa zawiera teksty w~języku polskim, z~polskimi znakami. Wszystkie polskie znaki sa generowane odpowiednimi makrami \TeX-a, na przykład  ć=\verb|\'{c}|, ł=\verb|{\l}|,
+ą=\verb|\k{a}|\footnote{\label{not:UTF8}W~obecnej wersji nie ma to miejsca. Wszystkie polskie litery są pisane w~kodowaniu UTF8, które jest standardem i~jego zastosowanie nie powoduje problemów z~przenośnością dokumentów.}. Dzięki temu jest ona zapisana w~pliku w~kodzie ASCII, co zabezpiecza ją przed uszkodzeniem w~przypadku przenoszenia między różnymi platformami\footnote{Nieaktualne, patrz notatka~\ref{not:UTF8}.}. Oczywiście, najwygodniej jest pisać samą prace dyplomową w~kodowaniu {\tt UTF8} z~polskimi znakami wprowadzanymi wprost z~klawiatury, co jest wspieranie przez klasę.
 
 
 \section{Dodatkowe zmienne}
 \label{sec:dodatkowe-zmienne}
-Standardowy dokument \LaTeX-owy w swojej preambule pozwala na przypisanie zmiennych takich jak:
+Standardowy dokument \LaTeX-owy w~swojej preambule pozwala na przypisanie zmiennych takich jak:
 \begin{enumerate}[label=\alph*.]
 \item{\verb|\title| -- tytuł dokumentu,}
 \item{\verb|\author| -- autor dokumentu,}
@@ -124,21 +127,21 @@ które wykorzystywane są do tworzenia strony tytułowej. Opisywana klasa rozsze
 \begin{enumerate}[label=\alph*.]
 \item{\verb|\university| -- nazwa uczelni,}
 \item{\verb|\dep| -- nazwa wydziału,}
-\item{\verb|\Etitle| -- tytuł dokumentu w języku angielskim,}
+\item{\verb|\Etitle| -- tytuł dokumentu w~języku angielskim,}
 \item{\verb|\album| -- numer albumu autora,}
 \item{\verb|\thesis| -- rodzaj pracy dyplomowej,}
 \item{\verb|\course| -- nazwa kierunku,}
 \item{\verb|\promotor| -- dane promotora pracy}\footnote{W dopełniaczu, np. {\tt \tbs{}promotor\{dra hab. inż.\ Jana Abackiego, prof.\ SGGW\}}\usp{}.},
 \item{\verb|\pworkplace| -- miejsce pracy promotora,}
 \end{enumerate}
-które wykorzystywane są w komendzie \verb|\maketitle| opisanej w podrozdziale~\ref{sec:maketitle}.
+które wykorzystywane są w~komendzie \verb|\maketitle| opisanej w~podrozdziale~\ref{sec:maketitle}.
 
 
 \section{Reimplementacja komendy {\tt \textbackslash maketitle}}
 \label{sec:maketitle}
 Tytułowa klasa pozwala na użycie standardowej komendy \verb|\maketitle| do wygenerowania strony tytułowej pracy dyplomowej dzięki zastąpieniu konwencjonalnej implementacji.
 W tym celu użyto komendy \verb|\renewcommand{\maketitle}|.
-Większość tekstu używanego przez tę komendę pochodzi ze zmiennych opisanych w poprzednim podrozdziale. Wyśrodkowanie tekstu uzyskano za pomocą środowiska \verb|center|,
+Większość tekstu używanego przez tę komendę pochodzi ze zmiennych opisanych w~poprzednim podrozdziale. Wyśrodkowanie tekstu uzyskano za pomocą środowiska \verb|center|,
 natomiast do wyrównania do prawej strony użyto środowiska \verb|flushright|. Rozstawienie pionowe jest wynikiem wielokrotnego użycia komendy \verb|\vspace| pozwalającej na
 wstawienie pustej przestrzeni o wysokości zależnej od podanego parametru. Komenda \verb|\maketitle| generuje drugą stronę jako pustą, chyba że podczas deklaracji klasy
 dokumentu użyto opcjonalnego parametru \verb|[multip]|. Takie zachowanie osiągnięto dzięki sprawdzeniu \verb|\if@multip|.
@@ -165,33 +168,32 @@ W klasach wykorzystywanie pakietów odbywa się za pomocą komendy\linebreak \ve
 z następujących pakietów:
 \begin{enumerate}[label=\alph*.,itemsep=0pt]
 \item{\verb|[T1]{fontenc}| -- odpowiednie drukowanie polskich znaków,}
-\item{\verb|{mathptmx}| -- czcionka Times New Roman\footnote{Obecnie dodano również pakiet {\tt lmodern}, dzięki któremu polskie znaki są kodowane w~PDF w~UTF8, a nie w~ASCII z~osobno dodanymi glifami ,,ogonków''.},}
-\item{\verb|{polski}| -- zbiór zasad pisania i dzielenia wyrazów w języku polskim,}
+\item{\verb|{mathptmx}| -- czcionka Times New Roman\footnote{Obecnie dodano również pakiet {\tt lmodern}, dzięki któremu polskie znaki są kodowane w~PDF w~UTF8, a~ nie w~ASCII z~osobno dodanymi glifami ,,ogonków''.},}
+\item{\verb|{polski}| -- zbiór zasad pisania i~dzielenia wyrazów w~języku polskim,}
 \item{\verb|[utf8]{inputenc}| -- odpowiednie wpisywanie polskich znaków,}
-\item{\verb|[nottoc,numbib]{tocbibind}| -- umieszczenie bibliografii wraz z numerem\footnote{Obecnie spis treści jest rozdziałem nienumerowanym.} w~spisie treści oraz usunięcie ze spisu treści odniesienia do niego samego,}
+\item{\verb|[nottoc,numbib]{tocbibind}| -- umieszczenie bibliografii w~spisie treści (wraz z~numerem\footnote{Obecnie spis treści jest rozdziałem nienumerowanym.}) oraz usunięcie ze spisu treści odniesienia do niego samego,}
 \item{\verb|{xifthen}| -- umożliwienie wykorzystania komendy \verb|\ifthenelse|,}
 \item{\verb|[a4paper,top=2.5cm,bottom=2.5cm,inner=3.5cm,outer=2cm]{geometry}|\\ -- ustawienie rozmiaru papieru oraz wielkości marginesów\footnote{W~obecnej wersji te liczby są nieco zmienione, lepiej dopasowane do~\cite{wymagania-100}.}.}
 \end{enumerate}
 
 
 \chapter{Użycie}
-Ten rozdział może być traktowany jako swoista instrukcja dla studentów SGGW, którzy chcą wykorzystać opisywaną klasę przy pisaniu pracy dyplomowej. Wymagana będzie wiedza o
-tworzeniu dokumentów w \LaTeX-u, polecanym źródłem zdobycia takiej wiedzy jest~\cite{latexcompanion}\footnote{Bardzo dobre, a~łatwiej dostępne źródła, to książka elektroniczna~\cite{notsoshort} oraz jej tłumaczenie na język polski~\cite{notsoshortPL}.}. Pierwszy podrozdział opisuje jak zainstalować klasę w systemie
-operacyjnym Windows, a dokładniej w dystrybucji MiK\TeX. Drugi podrozdział przedstawia  potrzebne deklaracje, wykorzystywane w dokumencie, natomiast trzeci podrozdział
+Ten rozdział może być traktowany jako swoista instrukcja dla studentów SGGW, którzy chcą wykorzystać opisywaną klasę przy pisaniu pracy dyplomowej\footnote{Należy także przeczytać plik {\tt readme} zawierający opis nowych zmiennych oraz opcji klasy.}. Wymagana będzie wiedza o~tworzeniu dokumentów w~\LaTeX-u, polecanym źródłem zdobycia takiej wiedzy jest~\cite{latexcompanion}\footnote{Bardzo dobre, a~łatwiej dostępne źródła, to książka elektroniczna~\cite{notsoshort} oraz jej tłumaczenie na język polski~\cite{notsoshortPL}.}. Pierwszy podrozdział opisuje jak zainstalować klasę w~systemie
+operacyjnym Windows, a~dokładniej w~dystrybucji MiK\TeX. Drugi podrozdział przedstawia  potrzebne deklaracje, wykorzystywane w~dokumencie, natomiast trzeci podrozdział
 demonstruje użycie komend wewnątrz środowiska \verb|document|.
 
 
 \section{Instalacja}
-Aby zainstalować klasę w MiK\TeX-u, należy stworzyć w systemie folder, w którym będą przechowywane lokalne pliki. Warto zaznaczyć, że folder ten nie może być podkatalogiem
-głównego katalogu MiK\TeX-a. Kolejnym krokiem jest zarejestrowanie stworzonego przez nas folderu jako lokalnego źródła MiK\TeX-a. Aby to uczynić w menu \verb|Start|
-znajdujemy oraz uruchamiamy \verb|MiKTeX Settings (Admin)|, przechodzimy do zakładki \verb|Roots|, klikamy przycisk \verb|Add...| i wybieramy stworzony folder, zatwierdzając
+Aby zainstalować klasę w~MiK\TeX-u, należy stworzyć w~systemie folder, w~którym będą przechowywane lokalne pliki. Warto zaznaczyć, że folder ten nie może być podkatalogiem
+głównego katalogu MiK\TeX-a. Kolejnym krokiem jest zarejestrowanie stworzonego przez nas folderu jako lokalnego źródła MiK\TeX-a. Aby to uczynić w~menu \verb|Start|
+znajdujemy oraz uruchamiamy \verb|MiKTeX Settings (Admin)|, przechodzimy do zakładki \verb|Roots|, klikamy przycisk \verb|Add...| i~wybieramy stworzony folder, zatwierdzając
 przyciskiem \verb|OK|. Następnie należy stworzyć drzewo podfolderów zgodne z~TDS (\TeX Directory Structure)~\cite{tds}. Przykładem może być \verb|\latex\cls|. Umieszczamy
-plik \verb|SGGW-thesis.cls| w folderze \verb|cls| i wracamy do ustawień MiK\TeX-a. Tym razem przechodzimy do zakładki \verb|General| i naciskamy przycisk \verb|Refresh FNDB|.
+plik \verb|SGGW-thesis.cls| w~folderze \verb|cls| i~wracamy do ustawień MiK\TeX-a. Tym razem przechodzimy do zakładki \verb|General| i~naciskamy przycisk \verb|Refresh FNDB|.
 
 
 \section{Preambuła}
-Dokument \LaTeX-owy rozpoczynany jest preambułą, w której dokonujemy deklaracji m.in. klas, pakietów oraz zmiennych. Aby użyć klasy {\tt SGGW-thesis} należy umieścić komendę
-\verb|\documentclass{SGGW-thesis}| na początku dokumentu. W~przypadku pracy pisanej przez kilka osób należy skorzystać z opcjonalnego parametru \verb|multip|, który
+Dokument \LaTeX-owy rozpoczynany jest preambułą, w~której dokonujemy deklaracji m.in. klas, pakietów oraz zmiennych. Aby użyć klasy {\tt SGGW-thesis} należy umieścić komendę
+\verb|\documentclass{SGGW-thesis}| na początku dokumentu. W~przypadku pracy pisanej przez kilka osób należy skorzystać z~opcjonalnego parametru \verb|multip|, który
 spowoduje, że strona druga nie zostanie automatycznie wygenerowana jako pusta\footnote{\label{not:nowekomendy}Bezpośrednio po wyborze klasy należy wpisać jeszcze dwie komendy opisane w~pliku {\tt readme}.}. Następnie należy przypisać wartości zmiennym używanym do stworzenia strony tytułowej:
 \begin{enumerate}[label=\alph*.]
 \item{\verb|\title| -- tytuł dokumentu,}
@@ -199,7 +201,7 @@ spowoduje, że strona druga nie zostanie automatycznie wygenerowana jako pusta\f
 \item{\verb|\date|  -- data dokumentu,}
 \item{\verb|\university| -- nazwa uczelni,}
 \item{\verb|\dep| -- nazwa wydziału,}
-\item{\verb|\Etitle| -- tytuł dokumentu w języku angielskim,}
+\item{\verb|\Etitle| -- tytuł dokumentu w~języku angielskim,}
 \item{\verb|\album| -- numer albumu autora,}
 \item{\verb|\thesis| -- rodzaj pracy dyplomowej,}
 \item{\verb|\course| -- nazwa kierunku,}
@@ -210,7 +212,7 @@ Przykładowa preambuła dokumentu wygląda następująco\footnote{Z zastrzeżeni
 \begin{verbatim}
 \documentclass{SGGW-thesis}
 \title{Stworzenie klasy LaTeX-owej do użytku przy pisaniu
-pracy dyplomowej w SGGW}
+pracy dyplomowej w~SGGW}
 \author{Łukasz Adamczyk}
 \date{2017}
 \university{Szkoła Główna Gospodarstwa Wiejskiego\\w Warszawie}
@@ -224,18 +226,18 @@ the Warsaw University of Life Sciences -- SGGW}
 \pworkplace{Wydział Zastosowań Informatyki i Matematyki\\
 Katedra Informatyki\\Zakład Podstaw Informatyki}
 \end{verbatim}\vspace{-0.6ex}
-Należy zwrócić uwagę na to, że w argumentach makr mogą występować znaki nowej linii \verb|\\|, jeśli są potrzebne, na przykład gdy automatyczny podział długiego tytułu
-pomiędzy linie tekstu nie jest korzystny. Znak nowej linii zawsze wystąpi w makrze \verb|\university|, gdzie zgodnie z~wytycznymi~\cite{wymagania} słowa {\em Szkoła Główna
-Gospodarstwa Wiejskiego} są w~jednej linii, a~słowa {\em w Warszawie} w~następnej.
+Należy zwrócić uwagę na to, że w~argumentach makr mogą występować znaki nowej linii \verb|\\|, jeśli są potrzebne, na przykład gdy automatyczny podział długiego tytułu
+pomiędzy linie tekstu nie jest korzystny. Znak nowej linii zawsze wystąpi w~makrze \verb|\university|, gdzie zgodnie z~wytycznymi~\cite{wymagania} słowa {\em Szkoła Główna
+Gospodarstwa Wiejskiego} są w~jednej linii, a~słowa {\em w~Warszawie} w~następnej.
 
-Często występująca konieczność wstawiania znaków nowej linii w tytułach prac jest przyczyną, dla której tytuły na stronie skrótów nie są pobierane z argumentów makr
+Często występująca konieczność wstawiania znaków nowej linii w~tytułach prac jest przyczyną, dla której tytuły na stronie skrótów nie są pobierane z~argumentów makr
 generujących tytuły na stronie tytułowej, lecz trzeba je podać  osobno.
 
 
 \section{Wnętrze środowiska document}
 \label{sec:srodowisko-document}
 Środowisko \verb|document| zawiera treść pisanego dokumentu. Praca dyplomowa zaczyna się stroną tytułową, którą tworzymy komendą \verb|\maketitle|. Strona druga jest zależna
-od ilości osób będących autorami pracy. W przypadku samodzielnego tworzenia strona ta pozostaje pusta. Dla pracy dwuosobowej\footnote{\label{not:wieluautorow}Obecnie możliwość pisania pracy dyplomowej przez dwie osoby istnieje tylko dla prac w~postaci artykułu naukowego~\cite[Załącznik -- Wytyczne\dots, \S2]{wymagania-100}, lub przez dwie lub trzy osoby dla prac na studiach pierwszego stopnia~\cite[Załącznik -- Wytyczne\dots, \S3]{wymagania-100}.} należy użyć komendy \verb|\twoppage| przyjmującej
+od ilości osób będących autorami pracy. W~przypadku samodzielnego tworzenia strona ta pozostaje pusta. Dla pracy dwuosobowej\footnote{\label{not:wieluautorow}Obecnie możliwość pisania pracy dyplomowej przez dwie osoby istnieje tylko dla prac w~postaci artykułu naukowego~\cite[Załącznik -- Wytyczne\dots, \S2]{wymagania-100}, lub przez dwie lub trzy osoby dla prac na studiach pierwszego stopnia~\cite[Załącznik -- Wytyczne\dots, \S3]{wymagania-100}.} należy użyć komendy \verb|\twoppage| przyjmującej
 sześć parametrów:
 \begin{enumerate}
 \item{imię i nazwisko pierwszej osoby,}
@@ -245,49 +247,48 @@ sześć parametrów:
 \item{numer albumu drugiej osoby,}
 \item{numery rozdziałów pracy napisanych przez drugą osobę.}
 \end{enumerate}
-Gdy praca ma trzech autorów$^{\ref{not:wieluautorow}}$, należy skorzystać z komendy \verb|\threeppage| przyjmującej dziewięć parametrów. Pierwsze sześć z nich są identyczne jak w przypadku opisanej już
-komendy \verb|\twoppage|, natomiast pozostałe to:
+Gdy praca ma trzech autorów\textsuperscript{\ref{not:wieluautorow}}, należy skorzystać z~komendy \verb|\threeppage| przyjmującej dziewięć parametrów. Pierwsze sześć z~nich są identyczne jak w~przypadku opisanej już komendy \verb|\twoppage|, natomiast pozostałe to:
 \begin{enumerate}\addtocounter{enumi}{6}
 \item{imię i nazwisko trzeciej osoby,}
 \item{numer albumu trzeciej osoby,}
 \item{numery rozdziałów pracy napisanych przez trzecią osobę.}
 \end{enumerate}
-Trzecia strona pracy dyplomowej przeznaczona jest na oświadczenia. Stronę tą razem z następną pustą stroną generuję się komendą \verb|\statementpage|.
+Trzecia strona pracy dyplomowej przeznaczona jest na oświadczenia. Stronę tą razem z~następną pustą stroną generuję się komendą \verb|\statementpage|.
 
 Na piątej stronie znajdują się streszczenia. Do jej stworzenia służy komenda o~nazwie \verb|\abstractpage| przyjmująca sześć parametrów:
 \begin{enumerate}
-\item{tytuł pracy w języku polskim,}
-\item{treść streszczenia w języku polskim,}
-\item{słowa kluczowe w języku polskim,}
-\item{tytuł pracy w języku angielskim,}
-\item{treść streszczenia w języku angielskim,}
-\item{słowa kluczowe w języku angielskim.}
+\item{tytuł pracy w~języku polskim,}
+\item{treść streszczenia w~języku polskim\footnote{\label{not:streszczenie}Do 1000~znaków, licząc spacje~\cite[Załącznik nr~2, wzór strony~5]{wymagania-100}.},}
+\item{słowa kluczowe w~języku polskim\footnote{\label{not:kluczowe}Do 6~słów kluczowych~\cite[Załącznik nr~2, wzór strony~5]{wymagania-100}.},}
+\item{tytuł pracy w~języku angielskim,}
+\item{treść streszczenia w~języku angielskim{\textsuperscript{\ref{not:streszczenie}}},}
+\item{słowa kluczowe w~języku angielskim{\textsuperscript{\ref{not:kluczowe}}}.}
 \end{enumerate}
 Strona siódma zawiera spis treści. Wygenerować go można za pomocą standardowej komendy \LaTeX-a \verb|\tableofcontents|.
 
-Przedostatnia strona pracy generowana jest komendą \verb|\beforelastpage|. \linebreak W przypadku pracy przygotowanej lub współfinansowanej z udziałem interesariuszy zewnętrznych
-postulujących klauzulę tajności należy posłużyć się wywołaniem z~opcjonalnym argumentem zawierającym rok. Przykładowa komenda w takim przypadku to
+Przedostatnia strona pracy generowana jest komendą \verb|\beforelastpage|. \linebreak W~przypadku pracy przygotowanej lub współfinansowanej z~udziałem interesariuszy zewnętrznych
+postulujących klauzulę tajności należy posłużyć się wywołaniem z~opcjonalnym argumentem zawierającym rok. Przykładowa komenda w~takim przypadku to
 \verb|\beforelastpage[2017]|. W~ten sposób do oświadczenia zostanie dopisane zastrzeżenie, że pracę można udostępnić po określonym roku.
 
-Warto wspomnieć, że podczas pisania pracy do rozpoczynania rozdziałów należy użyć komendy \verb|\chapter|, a podrozdziałów \verb|\section|, ze względu na dziedziczenie tej
+Warto wspomnieć, że podczas pisania pracy do rozpoczynania rozdziałów należy użyć komendy \verb|\chapter|, a~podrozdziałów \verb|\section|, ze względu na dziedziczenie tej
 funkcjonalności z~klasy \verb|report|\footnote{\label{not:subsubsection}Z~tego powodu rekomenduje się używanie podrozdziałów do poziomu {\tt \textbackslash{}subsection}, a~unikanie poziomu {\tt \textbackslash{}subsubsection}, ze względu na czytelność treści, gdyż ten poziom byłby już czwartym poziomem w~hierarchii rozdziałów. Zamiast tego dobrze jest stosować {\tt \textbackslash{}subsubsection*} lub {\tt \textbackslash{}paragraph} i~ewentualnie {\tt \textbackslash{}subparagraph}, które są podrozdziałami kolejnych poziomów, lecz nie numerowanymi i~nie umieszczanymi w~spisie treści.}.
 
 
 \chapter{Podsumowanie i wnioski}
-Zgodnie z założeniami stworzono klasę ułatwiającą tworzenie dokumentów spełniających wymagania przedstawione w~\cite{wymagania}\footnote{Obecna wersja spełnia wymagania opisane w~\cite{wymagania-100}.}. Ostateczna implementacja zawiera niecałe trzysta linii kodu źródłowego\footnote{Obecna wersja ma znacznie więcej linii kodu.}, co świadczy o zwięzłości klasy. Zastosowanie komentarzy znacznie poprawia czytelność. Z~perspektywy piszącego, odpowiednio użyta klasa zapewnia, że tekst spełnia wymagania uczelni stawiane pracy dyplomowej.\footnote{\label{not:bibTeX}W~pierwotnej wersji tej pracy użyto środowiska literatury {\tt thebibliography}. Obecnie zdecydowanie nie rekomenduje się takiego sposobu tworzenia bibliografii. Natomiast, bardzo zalecane jest użycie programu Bib\TeX{} i~stylu bibliograficznego {\tt SGGW-thesis.bst}. Ułatwia to tworzenie literatury. Zostało to opisane w~Dodatku~\ref{sec:dod:dodatek}, rozdział~\ref{sec:dod:bibliografia}. Można skorzystać z~przykładów różnych pozycji literatury z~pliku {\tt SGGW-thesis.bib}.}
+Zgodnie z~założeniami stworzono klasę ułatwiającą tworzenie dokumentów spełniających wymagania przedstawione w~\cite{wymagania}\footnote{Obecna wersja spełnia wymagania opisane w~\cite{wymagania-100}, a~wersja dla~\cite{wymagania-120} jest przygotowywana.}. Ostateczna implementacja zawiera niecałe trzysta linii kodu źródłowego\footnote{Obecna wersja ma znacznie więcej linii kodu.}, co świadczy o zwięzłości klasy. Zastosowanie komentarzy znacznie poprawia czytelność. Z~perspektywy piszącego, odpowiednio użyta klasa zapewnia, że tekst spełnia wymagania uczelni stawiane pracy dyplomowej.\footnote{\label{not:bibTeX}W~pierwotnej wersji tej pracy użyto środowiska literatury {\tt thebibliography}. Obecnie zdecydowanie nie rekomenduje się takiego sposobu tworzenia bibliografii. Natomiast, bardzo zalecane jest użycie programu Bib\TeX{} i~stylu bibliograficznego {\tt SGGW-thesis.bst}. Ułatwia to tworzenie spisu literatury. Zostało to opisane w~Dodatku~\ref{sec:dod:dodatek}, rozdział~\ref{sec:dod:bibliografia}. Można skorzystać z~przykładów różnych pozycji literatury z~pliku {\tt SGGW-thesis.bib}.}
 
 
 % Do tworzenia bibliografii zdecydowanie rekomendujemy pliki bibliografii *.bib i użycie programu BibTeX, będącego częścią systemu LaTeX.
-% Absolutnie rezygnujemy z tworzenia bibliografii w środowisku \thebibliography.
+% Absolutnie rezygnujemy z tworzenia bibliografii w~środowisku \thebibliography.
 \bibliographystyle{SGGW-thesis} % styl bibliograficzny dostosowany do typowych wymagań, uwzględnia dane internetowe, skraca imiona do inicjałów
 \bibliography{SGGW-thesis} % tu znajdziesz wiele przykładów różnych rodzajów pozycji bibliograficznych, kopiuj i przerabiaj na własne
 
 \bibliographystylegsi{SGGW-thesis} % dla spisu narzędzi sztucznej inteligencji
-\bibliographygsi{SGGW-thesis} % styl i baza bibliografii są te same, co w głównej bibliografii
+\bibliographygsi{SGGW-thesis} % styl i baza bibliografii są te same, co w~głównej bibliografii
 
 \beforelastpage
 
-% W Państwa pracy należy usunąć tę linię, a w pliku main.tex usunąć odniesienia do etykiet w tym pliku.
+% W Państwa pracy należy usunąć tę linię, a w~pliku main.tex usunąć odniesienia do etykiet w~tym pliku.
 % Etykiety te mają wewnątrz łańcuch ":dod:". W każdym razie i tak będą Państwo zastępować treść tej pracy własną treścią.
 % Wtedy można skasować cały podkatalog "/Dodatek".
 \include{Dodatek/dodatek.tex}

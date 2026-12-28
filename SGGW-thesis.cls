@@ -2,7 +2,22 @@
 % Klasa do pisania prac dyplomowych w SGGW - licencjackich, inzynierskich i magisterskich.
 %
 
-\newcommand{\SGGWthesisVersion}{1.092}
+\newcommand{\SGGWthesisVersion}{1.100}
+
+% Wersja 1.100 z 2026/12/28
+% Autor: Leszek Chmielewski
+% Zmiany:
+% 1. Opcja [zarzadzenie100] - zasady według Zarządzenia 100 Rektora z 2021 r.
+% 2. Opcja [zarzadzenie120] - zasady według Zarządzenia 120 Rektora z 2026 r.
+% 3. Opcja [flushleft] lub [justify] - dosuwanie do lewej lub justowanie
+% 4. Opcja [sansserif] lub [serif] - czcionka bezszeryfowa lub szeryfowa
+%
+% \documentclass[zarzadzenie100]{SGGW-thesis} = \documentclass[justify,serif]{SGGW-thesis} = \documentclass{SGGW-thesis}
+% \documentclass[zarzadzenie120]{SGGW-thesis} = \documentclass[flushpeft,sansserif]{SGGW-thesis}
+%
+% - w przewidywaniu zmian we wzorcu dla prac dyplomowych w SGGW w Zarządzeniu 120
+% Obecnie jest domyślnie: justify, serif, czyli po staremu, Zarządzenie 100
+
 
 % Wersja 1.092 z 2026/12/10
 % Autor: Leszek Chmielewski
@@ -187,7 +202,6 @@
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{SGGW-thesis}[2024/11/05 LaTeX class for writing theses in Polish at WULS-SGGW]
 
-
 \DeclareOption{multip}{\@multiptrue}
 \DeclareOption{onep}{\@multipfalse}
 
@@ -195,21 +209,79 @@
 \ExecuteOptions{multip}
 \@multipfalse
 
+% 2026/12/28: options [flushleft] and [justify]
+\newif\ifDOLEWEJ \DOLEWEJfalse
+\DeclareOption{flushleft}{\DOLEWEJtrue}
+\DeclareOption{justify}{\DOLEWEJfalse}
+
+% 2026/12/28: options [sansserif] and [serif]
+\newif\ifBEZSZERYFOWA \BEZSZERYFOWAfalse
+\DeclareOption{sansserif}{\BEZSZERYFOWAtrue}
+\DeclareOption{serif}{\BEZSZERYFOWAfalse}
+
+% 2026/12/28: options [zarzadzenie100] and [zarzadzenie120]
+% University regulations
+\DeclareOption{zarzadzenie100}{%
+  \DOLEWEJfalse
+  \BEZSZERYFOWAfalse
+}
+
+\DeclareOption{zarzadzenie120}{%
+  \DOLEWEJtrue
+  \BEZSZERYFOWAtrue
+}
+
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{report}}
 \DeclareOption*{}
 \ProcessOptions*\relax
-\LoadClass[12pt,notitlepage,twoside]{report}
+
+\ifDOLEWEJ
+  \LoadClass[12pt,notitlepage,oneside]{report}
+  \reversemarginpar
+\else
+  \LoadClass[12pt,notitlepage,twoside]{report}
+\fi
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage{mathptmx} %czcionka Times New Roman
 \RequirePackage{lmodern} %dla polskiej czcionki w UTF8 w plikach PDF
 
+% 2026/12/28
+\ifBEZSZERYFOWA
+  \RequirePackage[sfdefault,lining,tabular]{carlito}
+  \RequirePackage{metalogo}
+  \setlogokern{La}{-0.22em}
+  \setlogokern{aT}{-0.07em}
+  %\renewcommand{\familydefault}{\sfdefault}
+  %\RequirePackage{tgheros}
+  %\renewcommand{\familydefault}{\sfdefault}
+\fi
+
 \RequirePackage[nottoc]{tocbibind} %bibliografia w spisie tresci bez numeru rozdzialu
 
 \RequirePackage[labelfont=bf,labelsep=period]{caption} %tytuly rys i tab: gruba czcionka, kropka
 
 \RequirePackage[a4paper,top=2.5cm,bottom=2.5cm,inner=3.5cm,outer=2.5cm]{geometry}
+
+% 2026/12/28
+\ifDOLEWEJ
+  \geometry{margin=2.5cm}
+\fi
+
+% Page numbers
+\ifDOLEWEJ
+  \let\SGGWoriginalplain\ps@plain
+  \renewcommand{\ps@plain}{%
+    \SGGWoriginalplain
+    \def\@oddfoot{%
+      \normalfont\fontsize{10}{12}\selectfont
+      \hfil\thepage\hfil
+    }%
+    \let\@evenfoot\@oddfoot
+  }
+  \AtBeginDocument{\pagestyle{plain}}
+\fi
 
 \RequirePackage[bottom]{footmisc} % aby przypisy były zawsze na dole strony, pod środowiskami pływającymi
 
@@ -453,7 +525,11 @@
 }
 \newcommand{\abstractpage}[6]{ %definicja strony ze streszczeniami
 
-    \setstretch{1.4} % od tego miejsca interlinia 1.5; pierwotnie ustawiono \onehalfspacing ale obecna wersja bardziej odpowiada wersji .doc
+    \ifBEZSZERYFOWA
+      \setstretch{1.52}
+    \else
+      \setstretch{1.43}
+    \fi
 
 	\null
 	\vfill
@@ -516,7 +592,7 @@
 \newcommand{\tbs}{\textbackslash}
 \newcommand{\bs}{\tbs}
 \newcommand{\mbs}{\backslash}
-
+\newcommand{\wetnij}{\hspace*{\parindent}}
 
 % aby pozycje literatury były sortowane, ale nie kompresowane, np. 1, 2, 3, 5 a nie nie 1-3, 5
 \RequirePackage[nocompress]{cite}
@@ -533,7 +609,11 @@
 % aby pozycje z DOI były aktywnymi linkami
 \RequirePackage{doi}
 % 2026/06/21 hidelinks aby aktywne linki nie były otoczone ramką - ale linki działają
-\hypersetup{breaklinks=true,hidelinks,pdffitwindow=true,pdfnewwindow=true,plainpages=false,linktocpage=true}
+% 2026/12/28 linki są czarne w pracy głównej; użytkownik może zmieniać kolory
+\hypersetup{
+  breaklinks=true,hidelinks,pdffitwindow=true,pdfnewwindow=true,plainpages=false,linktocpage=true,
+  colorlinks=true,allcolors=black,
+}
 
 
 % 2020/06/13-2021/10/16: making editorial comments in the text
@@ -568,30 +648,30 @@
   starting with the word \underline{\bf Remark}.
   In the replacements, the deleted text is marked as \rpl{red crossed-out}{}, and the proposed text as \rpl{}{green underlined}.
   Sometimes the replacements can badly fit in the lines of text, or comments continued in the next page can lose colour; this is unavoidable.\\
-  \indent The interventions are shown if in the preamble the command {\tt \textbackslash{}SHOWREMARKStrue}\usp{} is present.
+  \wetnij  The interventions are shown if in the preamble the command {\tt \textbackslash{}SHOWREMARKStrue}\usp{} is present.
   Otherwise, remarks are not shown and replacements are accepted.\\
-  \indent Single corrections or remarks can be accepted or rejected by simply editing the text of the source file.
+  \wetnij  Single corrections or remarks can be accepted or rejected by simply editing the text of the source file.
   Also, a~single correction or remark can be accepted by adding~`{\tt a}' at the end of its name, or rejected by adding~`{\tt r}'.
   For example, {\tt \textbackslash{}rpl\{$\cdot$\}\{$\cdot$\}} can be
   accepted by changing its name to {\tt \textbackslash{}rpla\{$\cdot$\}\{$\cdot$\}}
   or rejected by changing its name to {\tt \textbackslash{}rplr\{$\cdot$\}\{$\cdot$\}}.\\
-  \indent More information can be found in the class file {\tt SGGW-thesis-EN.cls}.%
+  \wetnij  More information can be found in the class file {\tt SGGW-thesis-EN.cls}.%
 }}}
 \newcommand{\edreminfoPL}{% Modified 2023/01/26 (text corrected), 2024/10/18 (text corrected), 2024/11/09 (no footnote mark),
   % 2024/12/27 (correction of explanations); 2025/03/08 (comments become remarks, commands not changed); 2025/03/17 (shortened); 2025/05/05, 2026/09/07 (corrected).%%
   \renewcommand{\remarkname}{Uwaga}\REMLANGPLtrue%
   \blankfootnote{\color{ColorRemark}{\underline{\bf \#{}Informacja o interwencjach edytorskich}\hspace{.5em}%
   W~tej wersji dokumentu są pokazane interwencje edytorskie: uwagi i~zamiany (niektóre z~uwagami). Uwagi są umieszczone w~przypisach ze słowem \underline{\bf Uwaga}.
-  W~zamianach tekst usunięty jest oznaczony jako \rpl{czerwony skreślony}{}, a tekst wprowadzony jako \rpl{}{zielony podkreślony}.
-  Czasem zamiany źle wpisują się w~linie tekstu, lub komentarze przechodzące na następną stronę tracą kolor; nie można tego uniknąć.\\
-  \indent Interwencje są pokazywane, jeśli w~preambule jest obecna komenda {\tt \textbackslash{}SHOWREMARKStrue}\usp{}.
+  W~zamianach tekst usunięty jest oznaczony jako \rpl{czerwony skreślony}{}, a~tekst wprowadzony jako \rpl{}{zielony podkreślony}.
+  Zdarza się, że zamiany źle wpisują się w~linie tekstu, lub komentarze przechodzące na następną stronę tracą kolor; nie można tego uniknąć.\\
+  \wetnij  Interwencje są pokazywane, jeśli w~preambule jest obecna komenda {\tt \textbackslash{}SHOWREMARKStrue}\usp{}.
   W~przeciwnym przypadku uwagi nie są pokazane, a~zamiany są zaakceptowane.\\
-  \indent Pojedyncze zamiany lub poprawki można zaakceptować lub odrzucić zwyczajnie edytując tekst źródłowy.
+  \wetnij  Pojedyncze zamiany lub poprawki można zaakceptować lub odrzucić zwyczajnie edytując tekst źródłowy.
   Również, pojedynczą poprawkę lub uwagę można zaakceptować dodając~`{\tt a}' jak {\em accept\/} na końcu jej nazwy, lub odrzucić dodając~`{\tt r}' jak {\em reject}.
   Na przykład, {\tt \textbackslash{}rpl\{$\cdot$\}\{$\cdot$\}} można zaakceptować
   zmieniając jej nazwę na {\tt \textbackslash{}rpla\{$\cdot$\}\{$\cdot$\}}
   lub odrzucić zmieniając jej nazwę na {\tt \textbackslash{}rplr\{$\cdot$\}\{$\cdot$\}}.\\
-  \indent Więcej informacji można znaleźć w~pliku klasy {\tt SGGW-thesis.cls}.%
+  \wetnij  Więcej informacji można znaleźć w~pliku klasy {\tt SGGW-thesis.cls}.%
 }}}
 \newcommand{\edrembody}[1]{\protect{\footnote{\color{ColorRemark}{\underline{\bf \remarkname}\hspace{.5em}#1}}}}% 2024/06/18 Remark instead for Editorial remark
 \newcommand{\edrem}[1]{\edrembody{#1}}
@@ -637,14 +717,19 @@ Czasem w~kluczu jest pomijany znak~`\#'.}}
 % Dodatkowy spis treści dla narzędzi generatywnej sztucznej inteligencji
 % Umożliwia to dodawanie dlaszych spisów treści - dodano osobny spis treści dodatku
 \RequirePackage{multibib} % dla GSI, który może być używany także w głównej pracy
-\newcites{gsi}{Narzędzia generatywnej sztucznej inteligencji}
-\newcites{dod}{Bibliografia dodatku}
 
 % Obsługa cytowań w przypisach, uproszczona 2026/12/10
 \RequirePackage{bibentry}
 \makeatletter
 \newcommand{\loadbibentries}[1]{%
-  \begingroup\renewcommand{\bibliography}[1]{\@input{#1.bbl}}\nobibliography*\endgroup
+  \ifcsname bibliography#1\endcsname
+    \IfFileExists{#1.bbl}{%
+      \begingroup
+        \renewcommand{\bibliography}[1]{\@input{#1.bbl}}%
+        \nobibliography*%
+      \endgroup
+    }{}%
+  \fi
 }
 \newcommand{\printbibentry}[1]{{\frenchspacing\@nameuse{BR@r@#1\@extra@b@citeb}}}
 \makeatother
@@ -652,6 +737,71 @@ Czasem w~kluczu jest pomijany znak~`\#'.}}
 \newcommand{\footcitegsi}[1]{\footnote{\printbibentry{#1}~\citegsi{#1}.}}
 \newcommand{\footcitedod}[1]{\footnote{\printbibentry{#1}~\citedod{#1}.}}
 
+% Gobal RaggedRight 2026/12/28
+
+% odstępy między wyrazami dla [flushleft]
+\ifBEZSZERYFOWA
+  \newcommand{\SGGWspacefactor}{1.10}
+\else
+  \newcommand{\SGGWspacefactor}{0.84}
+\fi
+
+\ifDOLEWEJ
+
+  % Interword spacing for the current font
+  \newcommand{\SGGWspaces}{%
+    \ifdim\fontdimen3\font=0pt\relax
+      \spaceskip=0pt\relax
+    \else
+      \spaceskip=\SGGWspacefactor\fontdimen2\font
+        plus 0.1\fontdimen3\font
+        minus 0.5\fontdimen4\font\relax
+    \fi
+  }
+
+  % Left-aligned text
+  \newcommand{\SGGWleft}{%
+    \rightskip=0pt plus 1em\relax
+    \SGGWspaces
+  }
+
+  % Lists
+  \setlist{first*=\SGGWleft}
+
+  \AtBeginDocument{%
+    \AddToHook{selectfont}[SGGW-thesis]{\SGGWspaces}%
+    \SGGWleft
+    \tolerance=1500
+    \emergencystretch=2em
+    \hbadness=10000
+  }
+
+  % Footnotes
+  \renewcommand{\footnotelayout}{%
+    \normalfont
+    \setstretch{1}%
+    \fontsize{10}{12}\selectfont
+    \SGGWleft
+  }
+
+  % Captions
+  \DeclareCaptionJustification{SGGWleft}{\SGGWleft}
+  \captionsetup{justification=SGGWleft}
+
+  % Bibliographies
+  \AddToHook{cmd/thebibliography/after}{
+    \SGGWleft
+    \rightskip=0pt plus 1fil\relax
+  }
+
+\fi % ifDOLEWEJ
+
+% Line breaking in the table of contents 2026/12/28
+\makeatletter
+\AtBeginDocument{%
+  \edef\@tocrmarg{\@tocrmarg plus 2em}%
+}
+\makeatother
 
 \AtBeginDocument{%
 % before end of preamble
@@ -671,14 +821,17 @@ Czasem w~kluczu jest pomijany znak~`\#'.}}
 \fi
 } % \AtBeginDocument
 
+% 2026/12/28
 \makeatletter
 \AfterEndPreamble{%
-% just after \begin{document}
-\begingroup
-  \let\@bibitem\saved@bibitem
-  \nobibliography*%
-  \loadbibentries{gsi}%
-  \loadbibentries{dod}%
-\endgroup
-} % \AfterEndPreamble
+  \begingroup
+    \let\SGGW@saved@newusecounter\newusecounter
+    \let\@bibitem\saved@bibitem
+    \nobibliography*%
+    \loadbibentries{gsi}%
+    \loadbibentries{dod}%
+    \global\let\newusecounter\SGGW@saved@newusecounter
+    \setcounter{enumiv}{0}%
+  \endgroup
+}
 \makeatother
